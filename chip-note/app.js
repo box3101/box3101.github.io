@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id), nf=(n,d=0)=>n.toLocaleString('ko-KR',{m
  yr=t=>2016+Math.floor(t/12),mo=t=>t%12+1,
  date=t=>yr(t)+'년 '+mo(t)+'월',short=t=>String(yr(t)).slice(2)+'.'+String(mo(t)).padStart(2,'0'),
  tint=v=>v>0?'rise':v<0?'fall':'',names=['SK하이닉스','마이크론','미국 반도체 ETF(SOXX)'],
- blue='#3666f4',hot='#f45740',grey='#e8edf5',green='#008c80',down='#3f76ee';
+ blue='#3c69db',hot='#e85242',grey='#e2e8ee',green='#008c80',down='#3c69db';
 const line=(x,y,x2,y2,c=grey,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>',
  rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>',
  txt=(x,y,t,align='middle',cls='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" class="'+cls+'">'+t+'</text>',
@@ -13,7 +13,13 @@ const line=(x,y,x2,y2,c=grey,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2
  path=(d,c,w=2.7,fill='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'"/>',
  svg=(w,h,body)=>'<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+body+'</svg>';
 function bind(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>fn(+b.dataset.i))}
-function mark(id,i){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)))}
+function mark(id,i){
+ $(id).querySelectorAll('button').forEach(b=>{
+   const selected=+b.dataset.i===i;
+   b.setAttribute('aria-pressed',String(selected));
+   b.classList.toggle('is-active',selected);
+ });
+}
 function range(id,i,label){let r=$(id);r.value=i;r.style.setProperty('--p',100*(i-r.min)/(r.max-r.min)+'%');r.setAttribute('aria-valuetext',label)}
 function touchPlot(id,fn){
  let el=$(id);function fire(e){let b=el.getBoundingClientRect();fn(e.clientX-b.left,b.width)}
@@ -38,7 +44,7 @@ function graph(id,values,bar,start){
  let b=rect(x0-dx*.47,2,1.94*dx,bot+2,'#f0f5ff',7);
  for(let z of [hi,mid,lo]) b+=line(left,y(z),w-right,y(z),z===0?'#c5d0e5':grey,z===0?1.25:1,z===0?'':'3 3')+txt(left-7,y(z)+4,nf(z,1),'end');
  if(bar){
-  nums.forEach((a,i)=>{let t=y(a),y0=y(0),color=i===step?'#305cff':i===step-1?'#7498ff':'#aec6ff';
+  nums.forEach((a,i)=>{let t=y(a),y0=y(0),color=i===step?'#3c69db':i===step-1?'#779cea':'#9cc3f4';
    b+=rect(at(i)-bw/2,Math.min(t,y0),bw,Math.max(2,Math.abs(t-y0)),color,Math.min(5,Math.abs(t-y0)*.2));
   });
  }else{
@@ -151,7 +157,20 @@ ref('월말 주가와 국제유가','WTI는 배럴당 달러 기준 월평균 �
 ref('유가 비교 방법','2026년 11월까지 월별 등락 방향을 비교했어요. 선을 누르면 해당 월의 가격 또는 월별 등락률을 볼 수 있어요. 2개월 전을 고르면 유가 선만 두 달 먼저 관측한 가격을 써요. 두 값 중 하나라도 보합이면 같은 방향에 포함하지 않아요. 이 비율은 미래의 주가를 맞힐 확률이 아니에요.',[]);
 ref('발표 후 반응','발표 전 마지막 정규장 종가와 발표 후 첫 번째, 다섯 번째 거래일 또는 12월 11일 종가를 비교했어요. 시간외 가격은 제외했어요. 실시간 시세가 아니에요.',reactions.map(([n,k])=>[n,k==='mu'?'https://www.quiverquant.com/stock/MU/historical-prices/':sa+(k.startsWith('0')?'quote/krx/':'stocks/')+k+'/history/']).concat([['마이크론 최근 종가',sa+'stocks/mu/history/']]));
 $('sources').addEventListener('click',e=>{if(e.target===$('sources')){const a=e.target.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)$('sources').close()}});
-function nav(){let links=Array.from(document.querySelectorAll('nav a')),id=links[0];for(let a of links)if($(a.hash.slice(1)).getBoundingClientRect().top<window.innerHeight*.34)id=a;if(innerHeight+scrollY>document.documentElement.scrollHeight-5)id=links.at(-1);for(let a of links)a.classList.toggle('active',a===id)}
+function nav(){
+ const links=Array.from(document.querySelectorAll('nav a'));
+ let id=links[0];
+ const limit=Math.max(125,Math.min(200,window.innerHeight*.26));
+ for(let a of links)if($(a.hash.slice(1)).getBoundingClientRect().top<limit)id=a;
+ if(innerHeight+scrollY>document.documentElement.scrollHeight-5)id=links.at(-1);
+ if(id.matches('.is-active'))return;
+ for(let a of links){
+   a.classList.toggle('is-active',a===id);
+   if(a===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+ }
+ const bar=id.parentElement;
+ if(bar.scrollWidth>bar.clientWidth)bar.scrollLeft=id.offsetLeft-bar.offsetLeft-(bar.clientWidth-id.offsetWidth)/2;
+}
 window.addEventListener('scroll',nav,{passive:true});let raf;
 window.addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{story();oil();nav()})});
 story();oil();lab(50);after(4);nav();

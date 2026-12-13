@@ -1,0 +1,20 @@
+body{font-family:"Pretendard Variable",Pretendard,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--color-text-heading-sub);background:var(--color-background);letter-spacing:-.02em}
+.reportnav{display:flex;justify-content:space-between;align-items:center;gap:10px;background:white;border-bottom:1px solid var(--color-border);padding:14px max(16px,calc((100% - 1016px)/2))}
+.reportnav a:first-child{display:inline-flex;gap:8px;align-items:center;color:var(--color-text-heading);font-size:20px;font-weight:750;letter-spacing:-.04em;text-decoration:none}
+main{max-width:1064px;margin:auto;padding:24px}
+header,section,main>details{background:white;color:var(--color-text-heading);border:1px solid var(--color-border);border-radius:10px;box-shadow:0 2px 4px #1e212405;padding:24px}
+header .label,header small,header b,.kpis b,header .label span{color:var(--color-primary-dark)}
+header .label,header small{font-size:14px;font-weight:600}
+h1{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.4;margin:9px 0}
+h2{font-size:19px}
+header p,.kpis span{color:var(--color-text-primary)}
+.kpis{border-color:var(--color-border);background:var(--color-surface);border-radius:8px;padding:14px}
+.kpis div,.kpis span{border-color:var(--color-border)}
+.box,.blocks div,.detail,.tip{border-radius:8px}
+button,select{border:1px solid var(--color-border);border-radius:6px;font-family:inherit;font-weight:550;background:#fff;color:var(--color-text-heading-sub)}
+button[aria-pressed=true]{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+thead,thead th{background:var(--color-background);color:var(--color-text-dark)}
+tr:hover td{background:#f4f7fe}
+a{color:var(--color-primary-dark)}
+@media(max-width:630px){.reportnav{padding:10px 14px}main{padding:14px 10px}header,section,main>details{padding:15px 13px}h1{font-size:21px}h2{font-size:17px}.kpis{padding:9px}.kpis b{font-size:16px}header .label,header small{font-size:12px}}
+@media print{.reportnav{display:none}}

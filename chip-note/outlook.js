@@ -20,7 +20,37 @@ const scenarios=[
  ['더 강하게 오르려면','서버 메모리 가격이 버티고 기업들이 이익 전망을 올린다면, 더 많은 종목이 반등에 동참할 수 있어요.'],
  ['반등 전망을 다시 볼 때','서버 주문 연기와 이익 전망 하향이 겹치고 11월 저점도 깨지면, 하락이 더 이어질 수 있어요.']
 ];
+const orange='#ff7518';
+const shortNames=['한·미 비교','SOXX','반도체TOP10','삼성전자','SK하이닉스'];
+function spark(k){
+ const series=quotes.map((row,i)=>pick(i,k)), lo=Math.min(...series),hi=Math.max(...series);
+ const px=i=>2+92*i/end,py=v=>32-28*(v-lo)/(hi-lo||1);
+ const d=series.map((v,i)=>(i?'L':'M')+px(i).toFixed(1)+' '+py(v).toFixed(1)).join(' ');
+ const id='spark'+k;
+ return svg(98,39,'<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".18"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>'+path(d+' L94 39 L2 39 Z','none',0,'url(#'+id+')')+path(d,'currentColor',2)+point(94,py(series[end]),3,'currentColor','#fff',1));
+}
+$('markets').innerHTML=markets.slice(1).map((market,i)=>{
+ const k=i+1,value=pick(end,k),change=delta(pick(0,k),value),badge=k===1?'미국':k===2?'한국':k===3?'005930':'000660';
+ return '<button type="button" class="quote" data-i="'+k+'" aria-label="'+market+' 종가 '+amt(k,value)+' 한 달 '+pct(change)+'" aria-controls="marketplot outtext">'+
+ '<span class="quotename">'+shortNames[k]+'<small>'+badge+'</small><svg class="go"><use href="#arrow"/></svg></span>'+
+ '<strong>'+amt(k,value)+'</strong><span class="quotemove"><b class="'+tint(change)+'">'+pct(change)+'</b> 한 달</span>'+
+ '<span class="spark">'+spark(k)+'</span></button>';
+}).join('');
 let m=0,day=end;
+const tip=document.querySelector('.charttip');
+function hideTip(){tip.hidden=true}
+function showTip(){
+ const pos=$('marketplot').querySelector('circle:last-child');
+ if(!pos)return;
+ const x=+pos.getAttribute('cx'),y=+pos.getAttribute('cy');
+ tip.innerHTML='<strong>'+quotes[day][0]+((m<2&&quotes[day][1]===null)?' · 미국 휴장':'')+'</strong>'+['A','B'].map(k=>'<div><i></i>'+$('lab'+k).textContent+'<b>'+$('val'+k).textContent+'</b></div>').join('');
+ tip.hidden=false;
+ const w=tip.parentElement.clientWidth, h=tip.parentElement.clientHeight;
+ const left=x+tip.offsetWidth+14<w?x+14:x-tip.offsetWidth-14;
+ tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,left))+'px';
+ tip.style.top=Math.min(h-tip.offsetHeight,Math.max(0,y-tip.offsetHeight-12))+'px';
+}
+
 function selectScenario(i){
  mark('scenario',i);
  $('pathview').innerHTML='<b>'+scenarios[i][0]+'</b><p>'+scenarios[i][1]+'</p>';
@@ -41,11 +71,13 @@ function render(){
  }
  for(let i of (w<440?[0,7,13,18,22]:[0,3,6,9,13,16,19,22]))body+=txt(x(i),h-4,quotes[i][0]);
  if(!both){
-   body+=line(L,y(lows[m]),R,y(lows[m]),'#e49a33',1.8,'4 4');
+   body+=line(L,y(lows[m]),R,y(lows[m]),'#888f9c',1.8,'4 4');
  }
+ body+='<defs><linearGradient id="market-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+blue+'" stop-opacity=".12"/><stop offset="1" stop-color="'+blue+'" stop-opacity="0"/></linearGradient></defs>';
+ body+=path(series[0].map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ')+' L'+R+' '+B+' L'+L+' '+B+' Z','none',0,'url(#market-fill)');
  body+=line(x(day),T-6,x(day),B,'#9aacc8',1.2,'3 4');
- [blue,green].forEach((c,j)=>{
-   const s=series[j];body+=path(s.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' '),c,w<400?2.35:2.85);
+ [blue,orange].forEach((c,j)=>{
+   const s=series[j];body+=path(s.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' '),c,w<400?2.15:2.55);
    body+=point(x(day),y(s[day]),5,c);
  });
  plot.innerHTML=svg(w,h,body);
@@ -60,15 +92,32 @@ function render(){
  if((both||m===1)&&quotes[day][1]===null)$('marketinfo').innerHTML+=' 미국 휴장일이라 전날 가격을 썼어요.';
 }
 function choose(i){
- m=i;day=end;mark('markets',i);
+ m=i;day=end;mark('markets',i);hideTip();$('marketChooser').value=String(i);
  $('outtext').innerHTML='<h3>'+cards[i][0]+'</h3><p>'+cards[i][1]+'</p>';
  render();
 }
 bind('scenario',selectScenario);
-bind('markets',choose);
-$('daypick').oninput=e=>{day=+e.target.value;render()};
-touchPlot('marketplot',(px,w)=>{const left=m===0?41:m===1?38:47;day=Math.min(end,Math.max(0,Math.round(end*(px-left)/(w-19-left))));render()});
-$('leveltable').innerHTML='<table><thead><tr><th>종목</th><th>12/11 종가</th><th>11월 저점</th><th>20일 평균</th></tr></thead><tbody>'+[1,2,3,4].map(k=>'<tr><th>'+(k===2?'한국 TOP10':markets[k])+'</th><td>'+amt(k,pick(end,k))+'</td><td>'+amt(k,lows[k])+'</td><td>'+amt(k,pick(end,k,true))+'</td></tr>').join('')+'</tbody></table>';
+bind('markets',i=>choose(i===m?0:i));
+$('marketChooser').onchange=e=>choose(+e.target.value);
+$('daypick').oninput=e=>{hideTip();day=+e.target.value;render()};
+function inspectDay(px,w){
+ const left=m===0?41:m===1?38:47;
+ const next=Math.min(end,Math.max(0,Math.round(end*(px-left)/(w-19-left))));
+ if(next!==day){day=next;render()}
+ showTip();
+}
+touchPlot('marketplot',inspectDay);
+$('marketplot').addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||e.buttons)return;
+ const b=e.currentTarget.getBoundingClientRect();
+ inspectDay(e.clientX-b.left,b.width);
+});
+$('marketplot').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hideTip()});
+document.addEventListener('pointerdown',e=>{if(!$('marketplot').contains(e.target))hideTip()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+window.addEventListener('scroll',hideTip,{passive:true});
+window.addEventListener('resize',hideTip);
+$('leveltable').innerHTML='<table class="ui-table"><thead><tr><th>종목</th><th>12/11 종가</th><th>11월 저점</th><th class="is-last">20일 평균</th></tr></thead><tbody>'+[1,2,3,4].map(k=>'<tr><th>'+(k===2?'한국 TOP10':markets[k])+'</th><td>'+amt(k,pick(end,k))+'</td><td>'+amt(k,lows[k])+'</td><td>'+amt(k,pick(end,k,true))+'</td></tr>').join('')+'</tbody></table>';
 const estimates=[
  ['엔비디아',166.19,127.53,delta(15.92,16.65),'2028년 1월 결산 연도','예상 이익은 15.92달러에서 16.65달러로 높아졌어요. 주가는 그 사이 내렸어요.'],
  ['AMD',585.30,420.28,delta(17.69,17.64),'2027년 12월 결산 연도','예상 이익은 17.69달러에서 17.64달러로 조금 낮아졌어요. 주가 하락 폭이 훨씬 컸어요.'],
@@ -83,7 +132,7 @@ function future(i){
  mark('future',i);
  const vals=i?[10.9,-2.1,-9.3]:[285,421,376];
  const labs=i?['26년 4분기','2027년','2028년']:['2026년','2027년','2028년'];
- $('futbars').innerHTML=vals.map((v,j)=>'<div class="futurebar"><span>'+labs[j]+'</span><div class="barrel'+(i?' split':'')+'"><i style="background:'+(i?v>0?hot:blue:j===1?green:'#7798f6')+';width:'+(i?Math.abs(v)/12*50:v/450*100)+'%;left:'+(i?v>0?50:50-Math.abs(v)/12*50:0)+'%"></i></div><b>'+(i?pct(v):nf(v)+'조 원')+'</b></div>').join('');
+ $('futbars').innerHTML=vals.map((v,j)=>'<div class="futurebar"><span>'+labs[j]+'</span><div class="barrel'+(i?' split':'')+'"><i style="background:'+(i?v>0?hot:blue:j===1?blue:'#9cc3f4')+';width:'+(i?Math.abs(v)/12*50:v/450*100)+'%;left:'+(i?v>0?50:50-Math.abs(v)/12*50:0)+'%"></i></div><b>'+(i?pct(v):nf(v)+'조 원')+'</b></div>').join('');
  $('futhelp').textContent=i?'이 증권사는 올해 4분기 이익 전망을 올렸지만, 2028년 이익 전망은 기존보다 9.3% 낮췄어요.':'이 증권사는 2027년에 이익이 늘었다가 2028년에 약 11% 줄어들 것으로 봤어요.';
 }
 bind('future',future);
