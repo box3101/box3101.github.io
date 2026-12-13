@@ -1,0 +1,32 @@
+#chips{scroll-margin-top:8px}
+#chip3Cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+#chip3Cards button{border:1px solid #d9e1ed;border-radius:10px;padding:13px 18px;text-align:left;background:white;display:grid;gap:2px;line-height:1.6;color:#1f3550}
+#chip3Cards button:is(:hover,.is-active){border-color:#547fdf;background:#f2f6ff}
+#chip3Cards button.is-active{box-shadow:inset 0 0 0 1px #547fdf}
+#chip3Cards b{font-size:16px}
+#chip3Cards strong{font-size:20px;font-weight:720;color:#214c9c}
+#chip3Cards span{color:#4e617d;font-size:14px;font-weight:500}
+#chip3Graph{height:221px;margin:5px 0 0}
+#chip3Graph svg{pointer-events:none}
+#chip3Range{flex:1;min-width:35px}
+#chip3Date{min-width:110px;text-align:right;font-size:14px;font-weight:650;white-space:nowrap}
+.c3Keys,.c3Keys>*{display:flex;align-items:center;font-size:14px;gap:7px}
+.c3Keys{gap:15px;color:#51647d}.c3Keys>*:before{content:"";width:16px;border-top:2px solid #afbed1}
+.c3Keys b{color:#295cc6}.c3Keys b:before{border-color:currentColor;border-width:3px}
+#chips .feb-controls .selector,#chips .feb-controls .selector select{width:114px}
+#chip3Info dl{display:grid;gap:6px;padding:12px 0;margin:13px 0;border-block:1px solid var(--ln)}
+#chip3Info dl div{display:flex;justify-content:space-between;gap:6px;align-items:center}
+#chip3Info dt{color:var(--mut);font-size:14px}#chip3Info dd{margin:0;font-size:15px;font-weight:650}
+#chip3Proof span:last-child{margin:0}#chip3Details summary{font-size:15px;line-height:1.6;padding-top:15px;font-weight:650;cursor:pointer}
+#chip3Details p+p{margin-top:8px}#chip3Details h3:not(:first-child){margin-top:19px}
+#chip3Details table{width:100%;border-collapse:collapse;margin:10px 0}
+#chip3Details :is(th,td){text-align:right;font-size:14px;padding:7px 4px;border-bottom:1px solid var(--ln)}
+#chip3Details th{background:var(--color-surface);font-weight:580;color:#50637e}
+#chip3Details :is(th,td):first-child{text-align:left}
+@media(max-width:690px){
+#chip3Cards{gap:6px;margin-top:14px}#chip3Cards button{padding:10px 2px;text-align:center}
+#chip3Cards b{font-size:14px}#chip3Cards strong{font-size:16px}#chip3Cards span{font-size:12px}
+#chip3Graph{height:195px}#chip3Graph text{font-size:12px}#chip3Date{font-size:13px}
+#chip3Details :is(th,td){font-size:13px;padding:6px 2px}
+}
+@media(max-width:390px){#chip3Cards b{font-size:13px}#chip3Cards strong{font-size:14px}#chip3Cards span{font-size:12px;letter-spacing:-.8px}.c3Keys{gap:8px}.c3Keys>*{font-size:13px;gap:4px}#chips .feb-controls .selector,#chips .feb-controls .selector select{width:105px}}

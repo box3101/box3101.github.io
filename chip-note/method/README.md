@@ -1,5 +1,7 @@
 # 칩노트의 3개월 예측선
 
+[미국 반도체·삼성전자·SK하이닉스의 2월 중순과 바닥 검증](chips.md)
+
 [한국 증시 인터뷰의 다섯 요소와 31개 조합 검증](interview.md)
 
 [예측선과 검증 화면](https://box3101.github.io/chip-note/) · [계산 코드](cycles.py) · [검증 코드](check_model.py)

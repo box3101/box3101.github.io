@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="feb.css"><script defer src="feb-data.js"></script><script defer src="feb.js"></script>
 <link rel="stylesheet" href="curve.css"><script defer src="curve-data.js"></script><script defer src="curve-engine.js"></script><script defer src="curve.js"></script>
 <link rel="stylesheet" href="interview.css"><script defer src="interview-data.js"></script><script defer src="interview.js"></script>
+<link rel="stylesheet" href="chip3.css"><script defer src="chip3-data.js"></script><script defer src="chip3.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -33,10 +34,31 @@
 <div class="ui-page-header size-md">
   <div class="ui-page-header-main"><div class="ui-page-header-title-row">
     <h1 class="ui-page-header-title">반도체 시장 전망</h1><span class="ui-badge variant-primary shape-pill size-md">3개월</span>
-  </div><div class="ui-page-header-details"><p class="ui-page-header-description"><a class="feb-link" href="#interview">2월 전망 검증 ↓</a>　<a class="feb-link" href="#curve">공개 차트 분석 ↓</a>　 <a class="feb-link" href="#chipForecast">반도체 전망 바로 가기 ↓</a></p></div></div>
+  </div><div class="ui-page-header-details"><p class="ui-page-header-description"><a class="feb-link" href="#chips">2월 반도체 비교 ↓</a>　<a class="feb-link" href="#interview">코스피 검증 ↓</a>　<a class="feb-link" href="#curve">공개 차트 분석 ↓</a>　 <a class="feb-link" href="#chipForecast">반도체 전망 바로 가기 ↓</a></p></div></div>
   <div class="ui-page-header-actions"><span class="asof"><svg><use href="#calendar"/></svg><time datetime="2026-12-11">2026. 12. 11.</time> 종가 기준</span></div>
 </div>
 <div class="cycle-section" id="cycles">
+<section id="chips" class="paper feb" aria-labelledby="chip3Title">
+<div class="feb-head"><div><span class="feb-kicker">주기 · 유가 · 계절성　/　2026. 12. 11. 종가 기준</span><h2 id="chip3Title">2월에 올라 있어도 지금이 바닥일까?</h2></div><span class="ui-badge variant-warning size-md">바닥 확인 전</span></div>
+<p class="feb-text">세 곳 모두 중간에 더 내려간 사례가 많았어요. <b>2월 중순에 오른 사례는 SK하이닉스가 가장 많았고, 삼성전자는 반반</b>이었어요. 각 8건 기준이에요.</p>
+<div id="chip3Cards" role="group" aria-label="대상 선택"><button data-i="0"></button><button data-i="1"></button><button data-i="2"></button></div>
+<div class="feb-grid">
+<div class="feb-left">
+<div class="feb-controls"><div class="c3Keys"><span>과거 사례</span><b>중앙값</b></div>
+<div class="selector"><select id="chip3Count" aria-label="비슷한 과거 사례 수"><option value="6">6건 비교</option><option value="8" selected>8건 비교</option><option value="10">10건 비교</option><option value="12">12건 비교</option></select></div></div>
+<div id="chip3Graph" class="plot" role="img"></div>
+<div class="tracktime"><input type="range" id="chip3Range" min="0" max="45" value="41" aria-label="과거 사례의 비교 날짜"><output for="chip3Range" id="chip3Date"></output></div>
+<p class="feb-meta" id="chip3Caption"></p>
+</div>
+<aside class="feb-aside" id="chip3Info" aria-live="polite"></aside>
+</div>
+<div class="feb-close" id="chip3Proof"></div>
+<details id="chip3Details"><summary>맞힌 구간과 틀린 구간, 유가와 급락 조건까지 보기</summary>
+<div class="feb-evidence"><div id="chip3Audit"></div><div id="chip3Cases"></div></div>
+<p class="feb-meta">윌리엄스의 한국 증시 인터뷰를 바탕으로 칩노트가 구성한 모형입니다. 실적, 수급, 환율과 배당은 반영하지 않았어요. 국내는 2027년 2월 15일, 미국은 15일 휴장으로 16일을 기준으로 잡았어요. 거래 일정은 달라질 수 있어요.</p>
+<p class="feb-meta"><a class="feb-link" href="method/chips.md">계산법과 출처 ↗</a>　<a class="feb-link" href="#interview">코스피 인터뷰 분석 ↓</a></p>
+</details>
+</section>
 <section id="interview" class="paper feb" aria-labelledby="ivTitle">
 <div class="feb-head"><div><span class="feb-kicker">래리 윌리엄스 인터뷰　·　코스피</span><h2 id="ivTitle">왜 2월 중순까지 오른다고 봤을까?</h2></div><span class="ui-badge variant-warning size-md">2027년 2월 결과 대기</span></div>
 <p class="feb-text">윌리엄스는 반등 시점을 묻자 시장 주기를 근거로 들었어요. 칩노트가 다시 계산해 보니 <b>12월 초 반등은 주기선</b>에서, <b>2월 중순까지의 상승은 과거 겨울 흐름</b>에서 단서를 찾을 수 있었어요. 실제로 두 방법을 함께 썼는지는 확인되지 않았어요.</p>
