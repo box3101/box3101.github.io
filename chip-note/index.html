@@ -5,6 +5,7 @@
 <link rel="stylesheet" crossorigin media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="icon" href="chip.svg"><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
 <link rel="stylesheet" href="outlook.css"><link rel="stylesheet" href="dashboard.css"><script defer src="outlook.js"></script>
+<link rel="stylesheet" href="cycles.css"><script defer src="cycle-data.js"></script><script defer src="cycles.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -28,9 +29,65 @@
 <div class="ui-page-header size-md">
   <div class="ui-page-header-main"><div class="ui-page-header-title-row">
     <h1 class="ui-page-header-title">반도체 시장 전망</h1><span class="ui-badge variant-primary shape-pill size-md">3개월</span>
-  </div><div class="ui-page-header-details"><p class="ui-page-header-description">미국은 반등, 한국은 횡보 후 반등에 조금 더 무게를 둬요. 두 시장 모두 11월 저점을 지켰지만 아직 20일 평균 아래예요.</p></div></div>
+  </div><div class="ui-page-header-details"><p class="ui-page-header-description">기본 모형은 두 시장 모두 2월 중순까지 반등한 뒤 상승폭을 줄일 것으로 봐요. 과거 적중률이 낮아 바닥을 단정하긴 어려워요.</p></div></div>
   <div class="ui-page-header-actions"><span class="asof"><svg><use href="#calendar"/></svg><time datetime="2026-12-11">2026. 12. 11.</time> 종가 기준</span></div>
 </div>
+<div class="cycle-section" id="cycles">
+<div class="marketgrid model-layout">
+<article class="paper model-chart">
+  <div class="model-top">
+    <div class="viewheading"><h2 class="paneltitle"><svg><use href="#trend"/></svg>3개월 예측선</h2><span class="ui-badge size-md variant-default">독립 모형</span></div>
+    <div class="selector"><select id="cyAsset" aria-label="예측할 시장"><option value="us">미국 SOX</option><option value="kr">한국 2사</option><option value="samsung">삼성전자</option><option value="sk">SK하이닉스</option><option value="daily">미국 SOX 일봉</option></select><svg><use href="#arrow"/></svg></div>
+  </div>
+  <p class="helper" id="cyDesc"></p>
+  <div class="model-tools">
+    <div class="ui-tab variant-switch size-md" role="group" aria-label="예측 방식" id="cyMode"><div class="ui-tab-inner">
+     <button class="ui-tab-item" data-i="0">종합 전망</button><button class="ui-tab-item" data-i="1">주기 3개만</button>
+    </div></div>
+    <label><input type="checkbox" id="cyRange">과거 오차 반영</label>
+  </div>
+  <div class="model-legend" id="cyLegend"></div>
+  <div id="cyPlot" class="plot" role="img"></div>
+  <div class="tracktime"><input type="range" id="cyDay" min="0" max="13" value="13" aria-label="예측 그래프의 시점"><output id="cyWhen" for="cyDay"></output></div>
+  <p class="helper" id="cyNote"></p>
+</article>
+<aside class="paper cy-read">
+  <div class="viewheading"><h2 class="paneltitle"><svg><use href="#compass"/></svg>어떻게 볼까?</h2><span class="ui-badge variant-warning size-md">신뢰도 낮음</span></div>
+  <div id="cyTake" aria-live="polite"></div>
+  <div class="cy-score"><h3>과거에 방향을 맞힌 횟수</h3><div id="cyScores"></div><p class="fine" id="cyDiff"></p></div>
+  <div id="cySpan"></div>
+  <button class="ui-button variant-outline shape-rounded size-xlg" id="cyHistoryBtn">과거 예측과 실제 비교 <svg><use href="#arrow"/></svg></button>
+</aside>
+</div>
+<details class="paper cy-more" id="cyIngredients"><summary class="ui-accordion-trigger"><svg><use href="#bars"/></svg>그래프 5개를 어떻게 합쳤을까?</summary>
+<div><p class="helper" id="cyEquation"></p><div id="cyFactors"></div>
+<div class="cy-sub" id="cyDetails"></div>
+<p class="helper">각 선의 세로축은 달라요. 오른쪽 숫자는 마지막 날까지의 변화율이에요. 주기 3개는 로그 변화량을 더하고 종합선은 주기 합성 50%, 계절성 25%, 유사 환경 25%로 계산했어요. 비중은 칩노트가 가정했어요.</p></div>
+</details>
+<details class="paper cy-more" id="cyReplay"><summary class="ui-accordion-trigger"><svg><use href="#play"/></svg>지난 15년 예측과 실제 결과</summary>
+<div><div class="viewheading cy-select"><label for="cyPeriod" id="cyReplayTitle">과거 구간 선택</label><div class="selector"><select id="cyPeriod" aria-label="과거 구간"></select><svg><use href="#arrow"/></svg></div></div>
+<div class="model-legend" id="cyCompare"></div><div class="plot" id="cyRetrospective" role="img"></div><p class="cy-sub" id="cyError"></p>
+<p class="fine">각 구간 시작일까지의 값으로 그려 본 선과 이후 실제 흐름이에요. 위에서 시장과 방식을 바꿔 비교할 수 있어요. 과거 가격을 지금 다시 계산한 모의 검증이라 실제 발표 이력과 다를 수 있어요. 비용·배당·환율은 제외했어요.</p></div>
+</details>
+<details class="paper cy-more" id="cyRE"><summary class="ui-accordion-trigger"><svg><use href="#book"/></svg>윌리엄스 유료판과 얼마나 비슷할까?</summary>
+<div><h3>공개된 동작과 직접 정한 가정</h3>
+<p>윌리엄스의 공개 설명에서는 최근 강한 주기 3개를 합쳐 기본 66개 봉 앞의 고점과 저점 후보를 보여줘요. 주기를 찾는 계산법, 분석 기간, 가중치, 과거 선의 수정 규칙은 공개 예시만으로 확정할 수 없어요.</p>
+<p>칩노트는 최근 1년의 로그 가격에서 직선 추세를 뺀 다음 푸리에 분석으로 강한 주기 3개를 찾아요. 각 주기의 진폭과 진행 위치를 연장하고 기준일을 0%로 맞췄어요. 일봉은 252거래일을 보고 66거래일 앞까지, 주봉은 52주를 보고 13주 앞까지 그려요.</p>
+<h3>공개된 마이크로소프트 예시와 대조</h3>
+<p>2022년 6월 초와 8월 초를 각각 6월 1일과 8월 1일로 가정했어요. 공개 해설의 ‘8월 말 고점’과 ‘10월 초 저점’을 같은 종류의 모든 전환점과 비교했어요. 표의 날짜는 칩노트 계산값이에요.</p>
+<div id="cyReplica"></div>
+<p>1년을 쓴 경우 두 시기가 모두 겹쳤지만 추가 고점과 저점도 나왔어요. 자료 길이를 절반이나 두 배로 바꾸면 두 시기 모두 빗나갔어요. 한 종목의 공개 그림만으로 원본 알고리즘이나 적중률을 확인할 수는 없어요.</p>
+<div class="cy-links"><a href="https://articles.stockcharts.com/article/articles-chartwatchers-2023-08-predicting-tomorrows-price-mov-202/" target="_blank" rel="noopener">윌리엄스 예시 ↗</a><a href="https://github.com/box3101/box3101.github.io/tree/master/chip-note/method" target="_blank" rel="noopener">역설계 기록과 코드 ↗</a><button onclick="sources.showModal()">데이터 출처</button></div></div>
+</details>
+<div class="paper cy-verify"><div class="viewheading"><h2 class="paneltitle"><svg><use href="#tune"/></svg>실제 돈과 주문도 움직였을까?</h2><a href="#demand">세부 지표 보기 <svg><use href="#arrow"/></svg></a></div>
+<div class="cy-columns"><div><h3>미국 <span class="ui-badge size-md variant-primary">유입 · 일부 종목 주도</span></h3>
+<p>12월 10일까지 한 주간 SOXX에 7억 6,500만 달러가 들어왔어요. 브로드컴의 AI 반도체 분기 매출은 전년보다 245% 늘었고, 다음 분기 전체 매출 전망은 387억 달러예요. 다만 SOXX 상위 15개 중 20일선 위는 4개예요.</p>
+</div><div><h3>한국 <span class="ui-badge size-md variant-warning">외국인 매도 · 가격 혼조</span></h3>
+<p>12월 11일 외국인이 삼성전자 약 581만 주, SK하이닉스 약 92만 주를 순매도했어요. 서버 D램 계약가는 버티지만 현물가는 약해요. 두 회사의 12개월 예상 주당이익은 한 달간 각각 +0.31%, −0.19%로 거의 그대로예요.</p></div></div>
+<p class="fine">수급과 이익 전망은 현재 상황을 해석할 때만 사용했어요. 과거 각 시점의 자료가 부족해 예측선과 적중률 계산에서는 뺐어요.</p></div>
+</div>
+
+<div class="subtitle"><div class="stamp"><svg><use href="#bars"/></svg></div><div><h2>현재 주가와 반등 조건</h2><p>종목을 누르면 20일 평균과 비교해요. 같은 종목을 다시 누르면 한·미 ETF 비교로 돌아와요.</p></div></div>
 <div id="markets" role="group" aria-label="종목별 종가와 한 달 등락률. 종목을 다시 누르면 한·미 비교로 돌아갑니다."></div>
 <div class="marketgrid">
 <article class="paper outlookcard">
@@ -43,7 +100,7 @@
 <p class="helper" id="marketinfo"></p></div>
 </article>
 <aside class="paper outbox">
-<div class="viewheading"><h2 class="paneltitle"><svg><use href="#compass"/></svg>3개월 전망</h2><span class="ui-badge size-md variant-warning"><span class="ui-badge-dot"></span>확신도 중간 이하</span></div>
+<div class="viewheading"><h2 class="paneltitle"><svg><use href="#compass"/></svg>실적을 반영한 해석</h2><span class="ui-badge size-md variant-warning"><span class="ui-badge-dot"></span>참고 의견</span></div>
 <small>2026. 12. 13. 분석 · 2027년 3월 중순까지</small>
 <div id="outtext" aria-live="polite"></div>
 <div class="ui-tab size-md variant-toggle align-stretch" id="scenario" role="group" aria-label="반도체 전망 시나리오"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0"><span class="ui-tab-item-label">기본</span></button><button class="ui-tab-item" data-i="1"><span class="ui-tab-item-label">강한 반등</span></button><button class="ui-tab-item" data-i="2"><span class="ui-tab-item-label">추가 하락</span></button></div></div>
