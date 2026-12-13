@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- const names={us:'미국 SOX',kr:'한국 2사',samsung:'삼성전자',sk:'SK하이닉스',daily:'미국 일봉'};
+ const names={us:'미국 SOX',kr:'한국 2사',samsung:'삼성전자',sk:'SK하이닉스',daily:'미국 SOX 일봉',kospi:'코스피'};
  const orange='#e87213', teal='#008779', dim='#69788c';
  let id='us', mode='mix', m=cycleData.us, horizon=13, idx=13;
  const last=s=>s[s.length-1], stamp=s=>s.slice(5).replace('-','/'), fmt=v=>pct(v,1);
@@ -77,7 +77,7 @@
    const baseline=actual.filter(v=>v>0).length;
    const hits=rows.filter(t=>(last(t[mode])>0)===(last(t.actual)>0)).length;
    const bar=(title,v,c)=>'<div class="cy-count"><span>'+title+'</span><div><i style="background:'+c+';width:'+v/n*100+'%"></i></div><b>'+v+'/'+n+' · '+fixed(v/n*100)+'%</b></div>';
-   $('cyScores').innerHTML=bar(mode==='mix'?'종합 모형':'주기 모형',hits,blue)+bar('매번 상승',baseline,'#a4b4ce');
+   $('cyScores').innerHTML=bar(mode==='mix'?'확장 모형':'주기 모형',hits,blue)+bar('매번 상승',baseline,'#a4b4ce');
    $('cyDiff').textContent='매번 상승을 예상할 때보다 '+Math.abs(hits-baseline)+'번 '+(hits<baseline?'덜':'더')+' 맞혔어요. 검증 기간이 겹치지 않게 '+horizon+(id==='daily'?'거래일':'주')+'씩 나눠 검증했어요.';
  }
  function factors(){
@@ -90,7 +90,7 @@
      const d=s.map((v,i)=>(i?'L':'M')+(i/horizon*162+2).toFixed(2)+' '+y(v).toFixed(2)).join(' ');
      return '<div><span>'+titles[j]+'</span>'+svg(166,44,line(1,y(0),165,y(0),'#c1cbd9',1,'3 3')+path(d,c[j],2)+point(164,y(last(s)),2.3,c[j],c[j],0))+'<b class="'+tint(last(s))+'">'+fmt(last(s))+'</b></div>';
    }).join('');
-   $('cyDetails').innerHTML='<b>주기 합성 '+fmt(last(m.cycle))+' <span>→</span> 종합 전망 '+fmt(last(m.mix))+'</b><p>계절성은 과거 '+m.nyears+'개 연도의 같은 시기 중앙값이에요. 12월 4일 기준 WTI의 4주 변화율 '+fmt(m.context[0])+', 미국 공포지수(VIX) '+fixed(m.context[1],2)+'와 가장 가까운 과거 8개 구간의 중앙값도 반영했어요.</p>';
+   $('cyDetails').innerHTML='<b>주기 합성 '+fmt(last(m.cycle))+' <span>→</span> 확장 모형 '+fmt(last(m.mix))+'</b><p>계절성은 과거 '+m.nyears+'개 연도의 같은 시기 중앙값이에요. 12월 4일 기준 WTI의 4주 변화율 '+fmt(m.context[0])+', 미국 공포지수(VIX) '+fixed(m.context[1],2)+'와 가장 가까운 과거 8개 구간의 중앙값도 반영했어요.</p>';
  }
  function past(){
    if(!$('cyReplay').open)return;
@@ -102,14 +102,15 @@
    $('cyError').textContent=((est>0)===(act>0)?'방향 일치':'방향 불일치')+' · 최종 등락률 차이 '+fixed(act-est)+'%p · 실제 최저 '+fmt(Math.min(...t.actual));
  }
  function change(){
-   id=$('cyAsset').value; m=cycleData[id];horizon=m.mix.length-1;idx=horizon;
+   id=$('cyAsset').value; $('priceAsset').textContent=names[id]; m=cycleData[id];horizon=m.mix.length-1;idx=horizon;
    $('cyDay').min=-lookback();$('cyDay').max=horizon;
-   $('cyDesc').textContent=id==='daily'?'필라델피아 반도체지수 · 일봉 66거래일 · 3월 19일까지':compare()?'필라델피아 반도체지수와 삼성전자·SK하이닉스 각 50% · 매주 비중 조정 · 13주':'원화 종가 기준 · 13주 · 3월 12일까지';
+   $('cyDesc').textContent=id==='daily'?'필라델피아 반도체지수 · 일봉 66거래일 · 3월 19일까지':compare()?'필라델피아 반도체지수와 삼성전자·SK하이닉스 각 50% · 매주 비중 조정 · 13주' :id==='kospi'?'코스피 지수 · 13주 · 3월 12일까지':'원화 종가 기준 · 13주 · 3월 12일까지';
    $('cyPeriod').innerHTML=m.tests.map((t,i)=>opt(i,t.d.replaceAll('-','.')+' ~ '+t.end.replaceAll('-','.'))).reverse().join('');
    $('cyReplayTitle').textContent=names[id]+' · '+m.tests.length+'개 구간';
    live();forecast();factors();past();
  }
- $('cyAsset').onchange=change;
+ $('cyAsset').addEventListener('change',change);
+ $('priceExperiment').ontoggle=()=>{if($('priceExperiment').open){live();past()}};
  $('cyRange').onchange=live;
  $('cyDay').oninput=e=>{idx=+e.target.value;live()};
  bind('cyMode',i=>{mode=i?'cycle':'mix';mark('cyMode',i);idx=horizon;live();forecast();past()});

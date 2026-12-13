@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import date
 src=(Path(__file__).resolve().parent.parent/'cycle-data.js').read_text(encoding='utf-8').strip()
 data=json.loads(src.removeprefix('const cycleData=').removesuffix(';'))
-targets={'us':(32,37,44),'kr':(26,31,37),'sk':(30,33,37),'samsung':(27,29,37),'daily':(31,37,41)}
+targets={'kospi':(23,27,32),'us':(32,37,44),'kr':(26,31,37),'sk':(30,33,37),'samsung':(27,29,37),'daily':(31,37,41)}
 for asset,expected in targets.items():
     m=data[asset]
     steps=66 if asset=='daily' else 13

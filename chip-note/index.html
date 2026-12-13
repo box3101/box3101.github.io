@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f7f9"><title>칩노트 · 반도체 3개월 전망과 실적</title>
+<meta name="theme-color" content="#f4f7f9"><title>칩노트 · 반도체 주기와 3개월 전망</title>
 <link rel="stylesheet" href="ispark-ui.css">
 <link rel="stylesheet" crossorigin media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="icon" href="chip.svg"><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
 <link rel="stylesheet" href="outlook.css"><link rel="stylesheet" href="dashboard.css"><script defer src="outlook.js"></script>
 <link rel="stylesheet" href="cycles.css"><script defer src="cycle-data.js"></script><script defer src="cycles.js"></script>
+<link rel="stylesheet" href="turns.css"><script defer src="timing-data.js"></script><script defer src="turns.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -29,20 +30,91 @@
 <div class="ui-page-header size-md">
   <div class="ui-page-header-main"><div class="ui-page-header-title-row">
     <h1 class="ui-page-header-title">반도체 시장 전망</h1><span class="ui-badge variant-primary shape-pill size-md">3개월</span>
-  </div><div class="ui-page-header-details"><p class="ui-page-header-description">기본 모형은 두 시장 모두 2월 중순까지 반등한 뒤 상승폭을 줄일 것으로 봐요. 과거 적중률이 낮아 바닥을 단정하긴 어려워요.</p></div></div>
+  </div><div class="ui-page-header-details"><p class="ui-page-header-description">기본 모형은 미국과 한국 모두 2월 초를 고점 후보로 봐요. 하지만 계산법을 바꾸면 시기가 달라져요. 지금이 바닥이라는 근거도 약해요.</p></div></div>
   <div class="ui-page-header-actions"><span class="asof"><svg><use href="#calendar"/></svg><time datetime="2026-12-11">2026. 12. 11.</time> 종가 기준</span></div>
 </div>
 <div class="cycle-section" id="cycles">
-<div class="marketgrid model-layout">
+<section class="turn-space" aria-label="전환점 분석">
+<div class="marketgrid turn-grid">
+<article class="paper turn-main">
+  <div class="model-top">
+    <h2 class="paneltitle"><svg><use href="#trend"/></svg>주기 3개로 본 전환점</h2>
+    <div class="selector"><select id="cyAsset" aria-label="예측할 시장"><option value="daily">미국 SOX 일봉</option><option value="us">미국 SOX 주봉</option><option value="kr">한국 반도체 2사</option><option value="samsung">삼성전자</option><option value="sk">SK하이닉스</option><option value="kospi">코스피</option></select><svg><use href="#arrow"/></svg></div>
+  </div>
+  <p class="turn-meta" id="turnHorizon"></p>
+  <div class="turn-controls">
+    <div class="ui-tab variant-switch size-md" role="group" aria-label="과거 분석 기간과 계산 방식" id="turnMode"><div class="ui-tab-inner">
+    <button class="ui-tab-item" data-i="0">6개월</button><button class="ui-tab-item" data-i="1">1년</button><button class="ui-tab-item" data-i="2">2년</button><button class="ui-tab-item" data-i="3">다른 계산법</button></div></div>
+    <label><input id="turnStack" type="checkbox">다른 선 겹치기</label>
+  </div>
+  <div class="turn-legend"><span><i></i><b id="turnSpec"></b></span><span class="turn-top"><i></i>고점 후보</span><span class="turn-low"><i></i>저점 후보</span></div>
+  <div class="plot" id="turnGraph" role="img"></div>
+  <div class="tracktime turn-slider"><input type="range" id="turnIndex" aria-label="전환점 경로 탐색" min="0" max="66" value="0"><output id="turnCursor" for="turnIndex"></output></div>
+  <p id="turnExplain" class="turn-meta"></p>
+</article>
+<aside class="paper turn-side">
+  <div class="viewheading"><h2 class="paneltitle"><svg><use href="#compass"/></svg>시기를 믿어도 될까?</h2><span class="ui-badge variant-warning size-md">독립 모형</span></div>
+  <div id="turnOpinion" aria-live="polite"></div>
+  <div class="turn-rate" id="turnRate"></div>
+  <p class="turn-detail" id="turnInterpret"></p>
+  <button id="turnAuditBtn" class="ui-button variant-outline shape-rounded size-xlg">시점별 검증 내역 <svg><use href="#arrow"/></svg></button>
+</aside>
+</div>
+<details class="paper cy-more" id="turnStability"><summary class="ui-accordion-trigger"><svg><use href="#tune"/></svg>분석 기간을 바꾸면 고점도 바뀔까?</summary>
+<div><p class="turn-note" id="turnCompareNote"></p>
+<div class="turn-comparison" id="turnComparison"></div>
+<p class="turn-meta">‘1년 재탐색’은 주기 길이를 조금씩 바꿔 보면서 과거 움직임을 가장 잘 설명하는 주기를 하나씩 골라요. 기본 모형과 같은 가격을 사용해요.</p>
+<h3>검증을 시작하는 날도 바꿔 봤어요</h3><div id="turnOffsets"></div>
+<h3>같은 방법으로 매주 다시 계산한 결과</h3><div id="turnHistory"></div>
+<p class="turn-meta">각 기준일까지 알려진 종가만 사용했어요. 한 주가 지날 때마다 새 가격이 들어오고 전망의 끝도 움직여요. ‘없음’은 구간 안에서 양쪽으로 꺾인 후보가 없다는 뜻이에요. 주봉 날짜는 휴장 여부와 무관하게 그 주의 금요일로 표시해요.</p></div>
+</details>
+<details class="paper cy-more" id="turnAudit"><summary class="ui-accordion-trigger"><svg><use href="#bars"/></svg>고점·저점을 얼마나 맞혔을까?</summary>
+<div>
+<div class="viewheading turn-replay-title"><h3 id="turnTrial"></h3><div class="selector"><select id="turnTrialPick" aria-label="전환점 검증 구간"></select><svg><use href="#arrow"/></svg></div></div>
+<div class="turn-legend"><span><i></i>당시 자료로 추정</span><span class="real-symbol"><i></i>실제 종가 흐름</span></div>
+<div class="plot" id="turnReplayPlot" role="img"></div>
+<div id="turnVerdict"></div>
+<div id="turnTests"></div>
+<p class="turn-note">한 구간에서 고점과 저점을 최대 하나씩만 골랐어요. 양쪽으로 가장 크게 돌아선 지점을 비교하고 첫날과 마지막 날은 제외해요. 실제 전환점은 앞뒤 가격과 비교해 높은 쪽이 낮은 쪽의 1.03배 이상인 경우만 인정해요. 작은 출렁임은 실제 전환으로 세지 않아요.</p>
+<p class="turn-meta">예측 후보를 냈는데 실제 전환이 없으면 실패로 셌어요. 후보가 없을 때 놓친 전환은 별도 집계했어요. 비교 기준은 예측을 다른 모든 구간의 같은 종류 전환점과 짝지었을 때의 평균이에요. 과거를 다시 계산한 모의 검증이며 금융위기 이후 구간만 포함돼요.</p>
+</div></details>
+<details class="paper cy-more" id="turnInterview"><summary class="ui-accordion-trigger"><svg><use href="#book"/></svg>윌리엄스의 한국 전망과 실제 흐름</summary>
+<div>
+<div class="turn-brief"><div><h3>한국 증시 전체</h3><p>11월 인터뷰에서 그는 한국 증시가 12월 7일 전후에 저점을 찍고 2027년 2월 중순까지 오를 수 있다고 봤어요. 12월 11일 코스피는 7일 종가보다 더 낮았어요. 아직 7일을 바닥으로 확정할 수 없어요.</p></div>
+<div><h3>삼성전자·SK하이닉스</h3><p>두 종목에 대해선 2027년 3월 중순에 또 한 번 매수 기회가 올 수 있다고 했어요. 2월이 두 기업의 고점이라고 단정한 발언은 아니에요. 미국 SOX는 별도로 검증했어요.</p></div></div>
+<div id="turnKorea"></div>
+<h3>유가가 6~10주 먼저 움직인다는 가설</h3>
+<p class="turn-note">2006년 12월부터 2026년 12월 4일까지, 한 주간의 유가 변화와 그로부터 6~10주 차의 누적 주가 변화를 비교했어요. 고점도 별도로 확인했어요.</p>
+<div class="model-tools"><div class="ui-tab variant-switch size-md" role="group" aria-label="검증할 원유" id="turnOil"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0">WTI</button><button class="ui-tab-item" data-i="1">브렌트유</button></div></div></div>
+<div id="turnOilResult"></div><p class="turn-meta">고점은 앞뒤 8주를 통틀어 가장 가격이 높았던 주예요. ‘평소 고점’은 아무 주를 골랐을 때 6~10주 뒤에 주가 고점이 나온 비율이에요. 이후 6~10주 안에 주가 고점도 있었는지 확인했어요. 양옆 8주를 모두 봐야 하므로 실시간 신호로 쓸 수 없어요. 주간 수익률 표본에는 날짜가 겹쳐요.</p>
+<div class="cy-links"><a target="_blank" rel="noopener" href="https://www.newsis.com/sokbo/new_view.htm?flag=alist_f&amp;id=NISX20261106_0003857962">인터뷰 보도 ↗</a><a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/%5EKS11/history/">코스피 종가 ↗</a><button id="showKospi">코스피로 전환</button></div>
+</div></details>
+</section>
+<details class="paper cy-more" id="cyRE"><summary class="ui-accordion-trigger"><svg><use href="#book"/></svg>윌리엄스 유료판의 애플·MS 사례와 비교</summary>
+<div><h3>공개된 동작과 직접 정한 가정</h3>
+<p>윌리엄스의 공개 설명에서는 단기 주기 3개를 합쳐 일봉 기본값인 66거래일 앞까지 전환점을 살펴봐요. 유가·수급·실적 등 그래프 5개를 합산한다는 근거는 찾지 못했어요. 주기를 찾는 계산법, 분석 기간, 가중치, 과거 선의 수정 규칙은 공개 예시만으로 확정할 수 없어요.</p>
+<p>칩노트는 최근 1년의 로그 가격에서 직선 추세를 뺀 다음 푸리에 분석으로 강한 주기 3개를 찾아요. 각 주기의 진폭과 진행 위치를 연장하고 기준일을 0%로 맞췄어요. 일봉은 252거래일을 보고 66거래일 앞까지, 주봉은 52주를 보고 13주 앞까지 그려요.</p>
+<h3>추가 대조에서 차이가 난 애플 사례</h3>
+<p>설명서 21쪽의 애플 차트에서 마지막 종가 266.29달러를 2019년 11월 19일로 추정했어요. 공개 그림은 12월에 바닥을 그린 뒤 1월에 다시 올라와요. 같은 날짜까지의 가격으로 계산한 기본 모형은 2020년 1월 14일을 저점으로 잡았어요.</p>
+<div id="turnApple"></div>
+<p>그림을 읽은 시기라 하루 단위의 오차는 계산하지 않았어요. 예시의 유료판은 버전 11로, 현재 제품과 구현이 같다는 보장도 없어요.</p>
+<h3>마이크로소프트에서 후보를 하나만 고르면</h3>
+<p>2022년 6월 초와 8월 초를 각각 6월 1일과 8월 1일로 가정했어요. 공개 해설의 ‘8월 말 고점’과 ‘10월 초 저점’을 같은 종류의 모든 전환점과 비교했어요. 표의 날짜는 칩노트 계산값이에요.</p>
+<div id="cyReplica"></div>
+<p>모든 후보를 뒤져 보면 1년 모형에서 두 시기가 겹쳐요. 하지만 가장 뚜렷한 전환점 하나씩만 고르면 7월 25일 고점과 10월 3일 저점이에요. 8월 말 고점은 빗나갔어요. 이 대조만으로 원본 산식을 복원했다고 볼 수 없어요.</p>
+<div class="cy-links"><a href="https://www.sierrachart.com/Download.php?Folder=SupportBoard&amp;download=51261#page=21" target="_blank" rel="noopener">애플 원본 그림 ↗</a><a href="https://articles.stockcharts.com/article/articles-chartwatchers-2023-08-predicting-tomorrows-price-mov-202/" target="_blank" rel="noopener">윌리엄스 예시 ↗</a><a href="https://github.com/box3101/box3101.github.io/tree/master/chip-note/method" target="_blank" rel="noopener">역설계 기록과 코드 ↗</a><button onclick="sources.showModal()">데이터 출처</button></div></div>
+</details>
+<details class="paper cy-more" id="priceExperiment"><summary class="ui-accordion-trigger"><svg><use href="#trend"/></svg>주가 등락률도 계산하면 어떻게 될까?</summary>
+<div class="price-wrap"><p class="turn-note">여기서는 위에서 고른 시장에 기본 1년 주기를 적용해요. 확장 모형의 유가·VIX·계절성 비중은 칩노트가 정했어요. 등락률은 참고용이며 전환점 시기와 따로 검증했어요.</p><div class="marketgrid model-layout">
 <article class="paper model-chart">
   <div class="model-top">
-    <div class="viewheading"><h2 class="paneltitle"><svg><use href="#trend"/></svg>3개월 예측선</h2><span class="ui-badge size-md variant-default">독립 모형</span></div>
-    <div class="selector"><select id="cyAsset" aria-label="예측할 시장"><option value="us">미국 SOX</option><option value="kr">한국 2사</option><option value="samsung">삼성전자</option><option value="sk">SK하이닉스</option><option value="daily">미국 SOX 일봉</option></select><svg><use href="#arrow"/></svg></div>
+    <div class="viewheading"><h2 class="paneltitle"><svg><use href="#trend"/></svg>3개월 등락률 실험</h2><span class="ui-badge size-md variant-default">독립 모형</span></div>
+    <span class="ui-badge size-md variant-primary" id="priceAsset"></span>
   </div>
   <p class="helper" id="cyDesc"></p>
   <div class="model-tools">
     <div class="ui-tab variant-switch size-md" role="group" aria-label="예측 방식" id="cyMode"><div class="ui-tab-inner">
-     <button class="ui-tab-item" data-i="0">종합 전망</button><button class="ui-tab-item" data-i="1">주기 3개만</button>
+     <button class="ui-tab-item" data-i="0">확장 모형</button><button class="ui-tab-item" data-i="1">주기 3개만</button>
     </div></div>
     <label><input type="checkbox" id="cyRange">과거 오차 반영</label>
   </div>
@@ -59,26 +131,17 @@
   <button class="ui-button variant-outline shape-rounded size-xlg" id="cyHistoryBtn">과거 예측과 실제 비교 <svg><use href="#arrow"/></svg></button>
 </aside>
 </div>
-<details class="paper cy-more" id="cyIngredients"><summary class="ui-accordion-trigger"><svg><use href="#bars"/></svg>그래프 5개를 어떻게 합쳤을까?</summary>
+<details class="paper cy-more" id="cyIngredients"><summary class="ui-accordion-trigger"><svg><use href="#bars"/></svg>확장 모형의 구성 요소 5개</summary>
 <div><p class="helper" id="cyEquation"></p><div id="cyFactors"></div>
 <div class="cy-sub" id="cyDetails"></div>
 <p class="helper">각 선의 세로축은 달라요. 오른쪽 숫자는 마지막 날까지의 변화율이에요. 주기 3개는 로그 변화량을 더하고 종합선은 주기 합성 50%, 계절성 25%, 유사 환경 25%로 계산했어요. 비중은 칩노트가 가정했어요.</p></div>
 </details>
-<details class="paper cy-more" id="cyReplay"><summary class="ui-accordion-trigger"><svg><use href="#play"/></svg>지난 15년 예측과 실제 결과</summary>
+<details class="paper cy-more" id="cyReplay"><summary class="ui-accordion-trigger"><svg><use href="#play"/></svg>지난 15년 등락 방향 비교</summary>
 <div><div class="viewheading cy-select"><label for="cyPeriod" id="cyReplayTitle">과거 구간 선택</label><div class="selector"><select id="cyPeriod" aria-label="과거 구간"></select><svg><use href="#arrow"/></svg></div></div>
 <div class="model-legend" id="cyCompare"></div><div class="plot" id="cyRetrospective" role="img"></div><p class="cy-sub" id="cyError"></p>
 <p class="fine">각 구간 시작일까지의 값으로 그려 본 선과 이후 실제 흐름이에요. 위에서 시장과 방식을 바꿔 비교할 수 있어요. 과거 가격을 지금 다시 계산한 모의 검증이라 실제 발표 이력과 다를 수 있어요. 비용·배당·환율은 제외했어요.</p></div>
 </details>
-<details class="paper cy-more" id="cyRE"><summary class="ui-accordion-trigger"><svg><use href="#book"/></svg>윌리엄스 유료판과 얼마나 비슷할까?</summary>
-<div><h3>공개된 동작과 직접 정한 가정</h3>
-<p>윌리엄스의 공개 설명에서는 최근 강한 주기 3개를 합쳐 기본 66개 봉 앞의 고점과 저점 후보를 보여줘요. 주기를 찾는 계산법, 분석 기간, 가중치, 과거 선의 수정 규칙은 공개 예시만으로 확정할 수 없어요.</p>
-<p>칩노트는 최근 1년의 로그 가격에서 직선 추세를 뺀 다음 푸리에 분석으로 강한 주기 3개를 찾아요. 각 주기의 진폭과 진행 위치를 연장하고 기준일을 0%로 맞췄어요. 일봉은 252거래일을 보고 66거래일 앞까지, 주봉은 52주를 보고 13주 앞까지 그려요.</p>
-<h3>공개된 마이크로소프트 예시와 대조</h3>
-<p>2022년 6월 초와 8월 초를 각각 6월 1일과 8월 1일로 가정했어요. 공개 해설의 ‘8월 말 고점’과 ‘10월 초 저점’을 같은 종류의 모든 전환점과 비교했어요. 표의 날짜는 칩노트 계산값이에요.</p>
-<div id="cyReplica"></div>
-<p>1년을 쓴 경우 두 시기가 모두 겹쳤지만 추가 고점과 저점도 나왔어요. 자료 길이를 절반이나 두 배로 바꾸면 두 시기 모두 빗나갔어요. 한 종목의 공개 그림만으로 원본 알고리즘이나 적중률을 확인할 수는 없어요.</p>
-<div class="cy-links"><a href="https://articles.stockcharts.com/article/articles-chartwatchers-2023-08-predicting-tomorrows-price-mov-202/" target="_blank" rel="noopener">윌리엄스 예시 ↗</a><a href="https://github.com/box3101/box3101.github.io/tree/master/chip-note/method" target="_blank" rel="noopener">역설계 기록과 코드 ↗</a><button onclick="sources.showModal()">데이터 출처</button></div></div>
-</details>
+</div></details>
 <div class="paper cy-verify"><div class="viewheading"><h2 class="paneltitle"><svg><use href="#tune"/></svg>실제 돈과 주문도 움직였을까?</h2><a href="#demand">세부 지표 보기 <svg><use href="#arrow"/></svg></a></div>
 <div class="cy-columns"><div><h3>미국 <span class="ui-badge size-md variant-primary">유입 · 일부 종목 주도</span></h3>
 <p>12월 10일까지 한 주간 SOXX에 7억 6,500만 달러가 들어왔어요. 브로드컴의 AI 반도체 분기 매출은 전년보다 245% 늘었고, 다음 분기 전체 매출 전망은 387억 달러예요. 다만 SOXX 상위 15개 중 20일선 위는 4개예요.</p>

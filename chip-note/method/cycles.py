@@ -123,7 +123,7 @@ def build(p, z, daily=False):
     proj.update(tests=tests,past=arr((p.iloc[-h-1:].to_numpy()/p.iloc[-1]-1)*100),dates=[when(d) for d in p.index[-h-1:-1]]+[when(d) for d in dts])
     return proj
 
-def main(folder):
+def inputs(folder):
     sox=load_close(folder,'dfsox').loc['2006-12-08':]
     vix=load_close(folder,'dfvix')
     msft=load_close(folder,'msft')
@@ -138,6 +138,13 @@ def main(folder):
     korea=(1+duo.pct_change().mean(axis=1).fillna(0)).cumprod()
     assert len(korea)==1045 and sox.index[-1]==korea.index[-1]
     markets={'us':sox.resample('W-FRI').last(),'kr':korea,'samsung':duo.iloc[:,0],'sk':duo.iloc[:,1],'daily':sox}
+    kospi=kr['코스피'].loc['2006-12-08':].copy()
+    kospi.loc[pd.Timestamp('2026-12-11')]=5064.32
+    markets['kospi']=kospi
+    return markets,z,msft,kr
+
+def main(folder):
+    markets,z,msft,_=inputs(folder)
     result={m:build(p,z,m=='daily') for m,p in markets.items()}
     result['replication']=benchmark_msft(msft)
     return result

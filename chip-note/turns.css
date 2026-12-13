@@ -1,0 +1,101 @@
+.turn-grid{margin:0;grid-template-columns:minmax(0,1.7fr) minmax(355px,1fr)}
+.turn-main,.turn-side{display:flex;flex-direction:column;min-width:0}
+.turn-main .selector select{width:164px}
+.turn-space p,.cy-more .turn-note{font-size:1rem;line-height:1.58;color:var(--color-text-primary)}
+.turn-space p.turn-meta,#turnAudit p.turn-meta{font-size:.875rem;color:var(--mut);margin-top:6px}
+.turn-controls,.turn-controls label,.turn-legend,.turn-legend span,.turn-bar,#turnOpinion>div,.turn-rate h3{display:flex;align-items:center;gap:8px}
+.turn-controls,.turn-rate h3{justify-content:space-between}
+.turn-controls{margin:17px 0 12px;flex-wrap:wrap}
+.turn-controls label{cursor:pointer;gap:6px;white-space:nowrap;font-size:.875rem}
+.turn-controls input{margin:0;width:16px;height:16px;accent-color:var(--blue)}
+.turn-controls .ui-tab.variant-switch.size-md .ui-tab-item{font-size:.875rem}
+.turn-legend{gap:6px 20px;flex-wrap:wrap;line-height:1.45;font-size:.875rem}
+.turn-legend span{gap:6px}
+.turn-legend b{font-weight:600}
+.turn-legend i{height:3px;width:16px;border-radius:3px;background:var(--blue)}
+.turn-legend .turn-top i,.turn-legend .turn-low i{width:9px;height:9px;border-radius:50%;background:#cf6236}
+.turn-legend .turn-low i,.turn-legend .real-symbol i{background:#008578}
+#turnGraph,#turnReplayPlot{margin:4px 0 0;height:228px}
+#turnReplayPlot{height:194px;cursor:default}
+.turn-space .plot svg{pointer-events:none}.turn-space .plot text{font-size:13px}
+.turn-slider{margin:0 0 2px;gap:10px}
+#turnIndex{flex:1}#turnCursor{white-space:nowrap;font-size:14px;font-weight:600;min-width:111px;text-align:right}
+#turnOpinion{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:25px 0}
+#turnOpinion>div{align-items:flex-start;gap:5px;flex-direction:column}
+#turnOpinion>div+div{border-left:1px solid var(--ln);padding-left:19px}
+#turnOpinion span{font-size:.875rem;color:var(--color-text-dark);font-weight:550}
+#turnOpinion strong{font-size:clamp(18px,1.6vw,22px);line-height:1.3;color:var(--color-text-heading);letter-spacing:-.035em}
+.turn-rate{background:var(--color-surface);border:1px solid var(--color-border-light);border-radius:8px;padding:16px}
+.turn-rate h3{font-size:1rem;margin:0 0 12px}
+.turn-rate small{color:var(--mut);font-weight:500;font-size:.8125rem}
+.turn-rate .turn-bar{display:grid;grid-template-columns:112px minmax(0,1fr) 55px;gap:9px;margin:10px 0;font-size:.875rem}
+.turn-bar>div{height:10px;background:#e5ebf3;border-radius:4px}.turn-bar i{display:block;border-radius:4px;height:100%}
+.turn-bar b{text-align:right;white-space:nowrap;font-size:.9375rem}
+.turn-rate p{font-size:.875rem;margin-top:12px}
+.turn-space p.turn-detail{font-size:.9375rem;margin:15px 0 18px}
+.turn-side #turnAuditBtn{margin-top:auto;gap:6px}.turn-side #turnAuditBtn svg{width:17px}
+#turnTrial{margin:0}
+.turn-replay-title{flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.turn-replay-title .selector select{width:224px}
+.turn-table{width:100%;overflow:auto;margin:12px 0 15px}
+.turn-table .ui-table{border-top:1px solid var(--color-border);color:var(--color-text-primary);border-collapse:collapse}
+.turn-table .ui-table :is(td,th){text-align:center;height:40px;padding:8px;font-size:.9375rem;white-space:nowrap;border:1px solid var(--color-border-light)}
+.turn-table .ui-table thead th{background:#f4f7f9;font-size:.875rem}
+.turn-table th{font-weight:600}
+.turn-table strong{color:var(--color-primary-dark)}
+.turn-table tr:has(strong)>*{background:#f2f6ff}
+.turn-table tbody tr:hover>*{background:#f4f7fc}
+.turn-brief{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+#turnInterview h3,#turnTests h3{font-size:1.0625rem;margin:13px 0 7px}
+.turn-kospi{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.turn-kospi div{display:flex;flex-direction:column;gap:4px;background:var(--color-surface);border:1px solid var(--color-border-light);border-radius:8px;padding:10px 16px;font-size:14px}
+.turn-kospi span{color:var(--mut)}.turn-kospi b{font-size:18px}
+.turn-kospi>div:last-child{background:#edf3ff}
+#turnTests{margin-top:10px}
+#priceExperiment>div{background:#f6f8fb;padding:var(--gap)}
+#priceExperiment>div>.turn-note{font-size:15px;margin:5px 5px 14px}
+#priceExperiment .cy-more{margin-top:10px}#priceExperiment .model-layout{margin-top:0}
+#priceExperiment .model-top .viewheading{flex-wrap:wrap}
+#priceExperiment #priceAsset{font-size:14px}
+@media(max-width:1030px){.turn-grid{grid-template-columns:minmax(0,1.45fr) minmax(318px,1fr)}.turn-rate{padding:12px}#turnOpinion>div+div{padding-left:12px}.turn-controls .ui-tab.variant-switch.size-md .ui-tab-item{padding-inline:9px}}
+@media(max-width:855px){.turn-grid{grid-template-columns:1fr}.turn-side{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:center}.turn-rate{grid-column:2;grid-row:1/4}#turnOpinion{margin:14px 0}.turn-space p.turn-detail{margin:0 0 10px}#turnAuditBtn{grid-column:2}.turn-controls .ui-tab.variant-switch.size-md .ui-tab-item{padding-inline:12px}}
+@media(max-width:760px){
+ .turn-side{display:flex;align-items:stretch}#turnOpinion{margin:15px 0 17px}.turn-rate{padding:12px 14px}.turn-space p.turn-detail{margin:12px 0}
+ .turn-grid .model-top{flex-wrap:wrap;gap:7px}
+ .turn-space h2.paneltitle{font-size:17px}.turn-space .model-top .selector select{width:137px;font-size:14px;padding:0 22px 0 9px}
+ .turn-controls{margin:12px 0 9px;gap:8px}.turn-controls .ui-tab.variant-switch.size-md .ui-tab-item{padding:0 3px;flex:1;min-width:0;font-size:14px}
+ .turn-controls .ui-tab.variant-switch.size-md .ui-tab-item:last-child{flex:1.55}
+ .turn-legend{gap:5px 11px;font-size:.875rem}
+ .turn-legend span{gap:4px}
+ .turn-space p.turn-meta,#turnAudit p.turn-meta{font-size:.875rem}
+ #turnGraph{height:195px}.turn-space .plot text{font-size:12px}
+ #turnReplayPlot{height:166px}
+ .turn-slider{gap:4px}
+ .turn-space p,.cy-more .turn-note{font-size:.9375rem}
+ .turn-brief{grid-template-columns:1fr;gap:2px}
+ .turn-table .ui-table :is(th,td){padding:8px 3px;font-size:14px;letter-spacing:-.025em}
+ .turn-table .ui-table thead th{font-size:13px}
+ #turnComparison .turn-table th:first-child,#turnApple .turn-table th:first-child{width:30%}
+ .turn-kospi{display:flex;flex-direction:column;gap:5px}
+ .turn-kospi div{display:grid;align-items:center;grid-template-columns:1fr 1.15fr .88fr;text-align:right;padding:8px 12px;font-size:14px}
+ .turn-kospi span{text-align:left}.turn-kospi b{font-size:15px}
+ #priceExperiment>div{padding:7px;background:#fff}#priceExperiment .paper{box-shadow:none}
+ #priceExperiment>div>.turn-note{margin:0 7px 12px}
+ #priceExperiment .model-top .viewheading>.ui-badge{display:none}
+ .turn-side .ui-button{min-height:40px}
+ .turn-side #turnOpinion strong{font-size:18px}
+ .turn-rate .turn-bar{grid-template-columns:109px 1fr 52px;gap:5px}
+ .turn-legend i{width:12px}
+}
+@media(max-width:387px){
+ .turn-grid .model-top .selector select{width:125px;font-size:13px}
+ .turn-grid .model-top .paneltitle svg{display:none}
+ .turn-main h2.paneltitle{font-size:16px}
+ .turn-legend{gap:5px 10px;font-size:13px}
+ .turn-legend>span:first-child{flex-basis:100%}
+ .turn-table .ui-table :is(td,th){font-size:13px}
+ #turnTests .turn-table thead th{font-size:12px}
+ .turn-controls .ui-tab.variant-switch.size-md .ui-tab-item{font-size:13px}
+}
+@media(max-width:345px){.turn-table .ui-table{min-width:268px}.turn-grid .model-top .selector{width:100%}.turn-grid .model-top .selector select{width:100%}}
+
