@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="curve.css"><script defer src="curve-data.js"></script><script defer src="curve-engine.js"></script><script defer src="curve.js"></script>
 <link rel="stylesheet" href="interview.css"><script defer src="interview-data.js"></script><script defer src="interview.js"></script>
 <link rel="stylesheet" href="chip3.css"><script defer src="chip3-data.js"></script><script defer src="chip3.js"></script>
+<link rel="stylesheet" href="audit.css"><script defer src="audit-data.js"></script><script defer src="audit.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -34,7 +35,7 @@
 <div class="ui-page-header size-md">
   <div class="ui-page-header-main"><div class="ui-page-header-title-row">
     <h1 class="ui-page-header-title">반도체 시장 전망</h1><span class="ui-badge variant-primary shape-pill size-md">3개월</span>
-  </div><div class="ui-page-header-details"><p class="ui-page-header-description"><a class="feb-link" href="#chips">2월 반도체 비교 ↓</a>　<a class="feb-link" href="#interview">코스피 검증 ↓</a>　<a class="feb-link" href="#curve">공개 차트 분석 ↓</a>　 <a class="feb-link" href="#chipForecast">반도체 전망 바로 가기 ↓</a></p></div></div>
+  </div><div class="ui-page-header-details"><p class="ui-page-header-description"><a class="feb-link" href="#chips">2월 반도체 비교 ↓</a>　<a class="feb-link" href="#interview">코스피 검증 ↓</a>　<a class="feb-link" href="#audit">주기선 검산 ↓</a>　 <a class="feb-link" href="#chipForecast">반도체 전망 바로 가기 ↓</a></p></div></div>
   <div class="ui-page-header-actions"><span class="asof"><svg><use href="#calendar"/></svg><time datetime="2026-12-11">2026. 12. 11.</time> 종가 기준</span></div>
 </div>
 <div class="cycle-section" id="cycles">
@@ -59,6 +60,29 @@
 <p class="feb-meta"><a class="feb-link" href="method/chips.md">계산법과 출처 ↗</a>　<a class="feb-link" href="#interview">코스피 인터뷰 분석 ↓</a></p>
 </details>
 </section>
+<section class="paper feb" id="audit" aria-labelledby="auTitle">
+<div class="feb-head"><div><span class="feb-kicker">윌리엄스 공개 차트 검증　·　2026. 12. 11.</span><h2 id="auTitle">2월의 급반등은 어디에서 왔을까?</h2></div><span class="ui-badge variant-warning size-md">독립 추정식</span></div>
+<p class="feb-text" id="auDesc"></p>
+<div class="feb-grid"><div class="feb-left">
+<div class="feb-controls"><div class="ui-tab variant-switch size-md" id="auModes" role="group" aria-label="주기선 검증 종류"><div class="ui-tab-inner"><button data-i="0" class="ui-tab-item">7월 급등 효과</button><button data-i="1" class="ui-tab-item">같은 38일</button><button data-i="2" class="ui-tab-item">애플 검산</button></div></div>
+<div class="selector"><select id="auPick" aria-label="주기선 검증 대상"></select></div></div>
+<div id="auLabels" class="c3Keys"></div>
+<div class="plot" id="auPlot" role="img"></div>
+<div class="tracktime"><input type="range" min="0" max="66" value="42" id="auRange" aria-label="검증할 차트 날짜"><output for="auRange" id="auDate"></output></div>
+<p class="feb-meta" id="auCaption"></p>
+</div><aside class="feb-aside" id="auInfo" aria-live="polite"></aside></div>
+<div class="feb-close"><b>66거래일 뒤 방향 적중 · 세 기간 평균식</b><span>미국 SOX <b>27/57</b></span><span>삼성전자 <b>27/55</b></span><span>SK하이닉스 <b>27/55</b></span><span>모두 매번 상승 예상보다 낮았어요.</span></div>
+<details id="auDetails"><summary>최근까지 차트가 잘 맞을 때만 쓰면 나아질까?</summary>
+<div class="feb-evidence"><div><h3>직전 66일간 주기선과 종가가 비슷했다면</h3>
+<p>둘의 상관계수가 0.5 이상일 때만 다음 66거래일을 계산했어요. 같은 구간에 매번 상승을 예상한 결과와 비교했어요. 두 방식 모두 지표가 높아지면 상승으로 판단했어요.</p><div id="auTest"></div>
+<p>삼성전자는 세 기간 평균으로 두 번 더 맞혔어요. 하지만 시작일을 한 거래일씩 바꾼 66가지 일정 중 앞선 건 18개뿐이에요.</p></div>
+<div><h3>급등이 132거래일 뒤에 되풀이됐을까?</h3>
+<p>2011년 12월 이후 132거래일 전 종가가 5% 이상 급등한 경우만 따로 봤어요. 해당일 실제 주가가 전날보다 올랐는지 센 결과예요.</p>
+<div id="auReplay"></div>
+<p>삼성전자와 SK하이닉스가 각각 하루 20% 넘게 오른 뒤 132거래일이 지난 사례는 이 표본에 없어요. 7월 급등은 아직 결과를 기다려야 해요.</p></div></div>
+<p class="feb-meta">공개 차트에서 유추한 계산입니다. 윌리엄스가 실제로 한국 시장에 사용한 공식은 확인되지 않았어요. 2027년 날짜는 예정 거래일 기준이에요.</p>
+<p class="feb-meta"><a class="feb-link" href="method/audit.md">원자료와 검사 기준 ↗</a>　<a class="feb-link" href="#curve">앞선 5개 차트 검증 ↓</a></p>
+</details></section>
 <section id="interview" class="paper feb" aria-labelledby="ivTitle">
 <div class="feb-head"><div><span class="feb-kicker">래리 윌리엄스 인터뷰　·　코스피</span><h2 id="ivTitle">왜 2월 중순까지 오른다고 봤을까?</h2></div><span class="ui-badge variant-warning size-md">2027년 2월 결과 대기</span></div>
 <p class="feb-text">윌리엄스는 반등 시점을 묻자 시장 주기를 근거로 들었어요. 칩노트가 다시 계산해 보니 <b>12월 초 반등은 주기선</b>에서, <b>2월 중순까지의 상승은 과거 겨울 흐름</b>에서 단서를 찾을 수 있었어요. 실제로 두 방법을 함께 썼는지는 확인되지 않았어요.</p>

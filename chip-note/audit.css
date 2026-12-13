@@ -1,0 +1,14 @@
+#audit{scroll-margin-top:8px}#auLabels{margin-top:14px;gap:9px 17px;flex-wrap:wrap}
+#auLabels b:before{border-color:#2f61ce}#auLabels span:before{border-color:#b36824;border-top-style:dashed}
+#auLabels span{color:#91531c}#auPlot{height:220px;margin:0}
+#auPlot svg{pointer-events:none}#auRange{flex:1;min-width:45px}
+#auDate{font-size:14px;font-weight:650;white-space:nowrap}
+#auInfo dl{margin:12px 0;padding:12px 0;border-block:1px solid var(--ln)}
+#auInfo dl div{display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1.9}
+#auInfo dt{font-size:14px;color:var(--mut)}#auInfo dd{font-size:15px;font-weight:650;margin:0}
+#auDetails summary{font-size:15px;line-height:1.6;padding-top:15px;font-weight:650;cursor:pointer}
+#auDetails table{border-collapse:collapse;width:100%;margin:10px 0}#auDetails :is(th,td){font-size:14px;text-align:right;padding:6px 4px;border-bottom:1px solid var(--ln)}
+#auDetails :is(th,td):first-child{text-align:left}#auDetails th{color:#52617b;background:var(--color-surface)}
+#auDetails p+p{margin-top:8px}
+@media(max-width:540px){#auModes,#auModes .ui-tab-inner{width:100%}#auModes .ui-tab-item{white-space:nowrap}#auPlot{height:187px}#auPlot text,#auDetails :is(th,td){font-size:12px}#auLabels>*{font-size:13px}#auDate{font-size:13px}#auInfo dt{font-size:13px}}
+@media(max-width:365px){#audit #auModes .ui-tab-item{padding:0 3px;font-size:13px}}

@@ -122,6 +122,7 @@ def model(name,s,us):
         legs.append([pct(100*((100+proj[r-a])/(100+proj[l-a])-1)),pct(100*(p[r]/p[l]-1))])
     print('interim',legs,flush=True)
     return dict(name=name,prior=pct(prior[-1]),stress=stressRows,dates=dates,h=h,sourceStart=stamp(xx[start]),spot=float(p[-1]),ma=pct(p[-20:].mean()),nov=float(low),novDate=stamp(recent.idxmin()),oil=pct(oi[-1]),chg=pct(100*(p[-1]/p[-2]-1)),samples=samples,checks=checks,winter=winters,test=primary,phases=phases,records=records,legs=legs)
-market=[model('미국 반도체',read('dfsox'),True),model('삼성전자',kr('005930',[185500,187000,182400,186900,175900]),False),model('SK하이닉스',kr('000660',[1234000,1270000,1229000,1268000,1165000]),False)]
-(OUT/'chip3-data.js').write_text('const chipThree='+json.dumps(market,ensure_ascii=False,allow_nan=False,separators=(',',':'))+';\n')
+if __name__=="__main__":
+    market=[model('미국 반도체',read('dfsox'),True),model('삼성전자',kr('005930',[185500,187000,182400,186900,175900]),False),model('SK하이닉스',kr('000660',[1234000,1270000,1229000,1268000,1165000]),False)]
+    (OUT/'chip3-data.js').write_text('const chipThree='+json.dumps(market,ensure_ascii=False,allow_nan=False,separators=(',',':'))+';\n')
 
