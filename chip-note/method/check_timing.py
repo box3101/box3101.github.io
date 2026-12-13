@@ -88,8 +88,8 @@ for key in ('us','daily','kr','samsung','sk','kospi'):
     print(key,len(cases),'periods x 4 variants verified')
 refs=published['references']
 assert refs['apple']['base']['primary'][1]=='2020-01-14'
-assert refs['june']['base']['primary'][0]=='2022-07-25'
-assert refs['august']['base']['primary'][1]=='2022-10-03'
+assert refs['june']['base']['primary'][0]=='2021-07-20'
+assert refs['august']['base']['primary'][1]=='2021-09-17'
 assert published['oil']['코스피']['WTI']['peakHit']==6
 assert published['kospiWeek'][-1]==5064.32
 print('Reproduction with raw data OK' if len(sys.argv)>1 else 'Published counts and controls OK')

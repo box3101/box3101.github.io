@@ -39,7 +39,7 @@ def benchmark_msft(series):
     # Observation windows read approximately from the captions and axis, not from numeric exports.
     # Fix the chosen window at one year, report half/double-window checks without model selection.
     results=[]
-    for when0 in ['2022-06-01','2022-08-01']:
+    for when0 in ['2021-06-01','2021-08-02']:
         t=series.index.get_loc(when0)
         future=series.index[t:t+67]
         for n in [126,252,504]:
@@ -47,10 +47,10 @@ def benchmark_msft(series):
             v=w.sum(axis=0)
             peaks=np.flatnonzero((v[1:-1]>v[:-2]) & (v[1:-1]>v[2:]))+1
             lows=np.flatnonzero((v[1:-1]<v[:-2]) & (v[1:-1]<v[2:]))+1
-            limits=("2022-08-21","2022-08-31") if when0=="2022-06-01" else ("2022-10-01","2022-10-10")
-            candidates=peaks if when0=='2022-06-01' else lows
+            limits=("2021-08-21","2021-08-31") if when0=="2021-06-01" else ("2021-10-01","2021-10-10")
+            candidates=peaks if when0=='2021-06-01' else lows
             turns=[when(future[j]) for j in candidates]
-            results.append(dict(start=when0,n=n,kind='고점' if when0=='2022-06-01' else '저점',
+            results.append(dict(start=when0,n=n,kind='고점' if when0=='2021-06-01' else '저점',
                 reference=list(limits),turns=turns,overlap=any(limits[0]<=d<=limits[1] for d in turns),
                 periods=arr(p)))
     return results

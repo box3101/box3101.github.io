@@ -149,7 +149,7 @@ def example(folder,msft):
             turn=extrema(v)
             results[mode]=dict(peaks=allpeaks,lows=alllows,primary=[when(dates[j]) if j else None for j in turn])
         return results
-    return dict(apple=test(apple,'2019-11-19'),june=test(msft,'2022-06-01'),august=test(msft,'2022-08-01'))
+    return dict(apple=test(apple,'2019-11-19'),june=test(msft,'2021-06-01'),august=test(msft,'2021-08-02'))
 
 def oil_check(kr):
     def r(s,lag):return np.log(s/s.shift(lag))

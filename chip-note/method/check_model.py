@@ -31,5 +31,5 @@ for asset,expected in targets.items():
         scores[2]+=positive
     assert tuple(scores)==expected
     print(asset,'OK',scores)
-assert [r['overlap'] for r in data['replication']]==[False,True,False]*2
+assert [r['overlap'] for r in data['replication']]==[False]*6
 print('Public example sensitivity: OK')

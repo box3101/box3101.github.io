@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const root=febData, fit=root.grid.order[0];
-const models=['weekly','base',root.challenger,fit], names=['기존 주봉','기본 일봉','반복성 일봉','사례 맞춤 일봉'];
+const models=['weekly','base','stable',fit], names=['기존 주봉','기본 일봉','반복성 일봉','사례 맞춤 일봉'];
 const origins=['2026-10-30','2026-12-04','2026-12-11'];
 const short=d=>d?d.slice(5).replace('-','/'):'없음';
 const datestr=d=>d?Number(d.slice(5,7))+'월 '+Number(d.slice(8))+'일':'없음';

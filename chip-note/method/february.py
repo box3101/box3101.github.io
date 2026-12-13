@@ -200,7 +200,7 @@ def main(folder):
         for d in (orig[0],orig[-1]):
             r=forecasts[d][m];print(d,m,*[r[t] for t in ['peak','low','rise','last','fromNow']],flush=True)
     tests={}
-    for m in dict.fromkeys(['base',candidate,matched,order[0]]):
+    for m in dict.fromkeys(['base',candidate,matched,order[0],'stable']):
         r=simulation(p,m);tests[m]=r
         print('tests',m,r['partitions'][0],sum(row[1]>row[2] for row in r['partitions']),flush=True)
     end=cal.get_loc('2027-02-19')

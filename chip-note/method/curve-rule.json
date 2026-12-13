@@ -1,0 +1,21 @@
+{
+  "created": "2026-12-13",
+  "basis": "Exploratory fit to 2013 slides 31-33, fixed before measuring modern chart pixels.",
+  "offset": 132,
+  "lookbacks": [
+    21,
+    63
+  ],
+  "weights": [
+    1,
+    2
+  ],
+  "horizon": 66,
+  "price": "Close",
+  "formula": "(ROC21(t+h-132)+2*ROC63(t+h-132))/3",
+  "tests": [
+    "StockCharts daily MSFT at original pixel alignment where available",
+    "Unseen prices behind all displayed examples",
+    "KOSPI and SOX returns, not product outputs"
+  ]
+}

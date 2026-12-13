@@ -6,7 +6,7 @@ import { sameJsonValue } from './rea/comparisonSemantics.mjs';
 import { comparisonStatusForRows } from './rea/comparisonStatus.mjs';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const target=JSON.parse(read('targets.json'));
-const expected='2322acfda50aa1c961662b97c64135daf819b4394a5baee1b635ee42ca78e4fc';
+const expected='79814a9aec0163b7f0ca9a46da9b0744f34e42d73f097c2e87cee247ce128ef2';
 assert.equal(digestCanonicalValue(target),expected);
 const d=JSON.parse(read('../feb-data.js').trim().slice('const febData='.length,-1));
 const status=(expected,observed)=>observed==null?'unknown':sameJsonValue(expected,observed)?'unchanged':'changed';

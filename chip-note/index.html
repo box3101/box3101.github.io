@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="cycles.css"><script defer src="cycle-data.js"></script><script defer src="cycles.js"></script>
 <link rel="stylesheet" href="turns.css"><script defer src="timing-data.js"></script><script defer src="turns.js"></script>
 <link rel="stylesheet" href="feb.css"><script defer src="feb-data.js"></script><script defer src="feb.js"></script>
+<link rel="stylesheet" href="curve.css"><script defer src="curve-data.js"></script><script defer src="curve-engine.js"></script><script defer src="curve.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -31,13 +32,46 @@
 <div class="ui-page-header size-md">
   <div class="ui-page-header-main"><div class="ui-page-header-title-row">
     <h1 class="ui-page-header-title">반도체 시장 전망</h1><span class="ui-badge variant-primary shape-pill size-md">3개월</span>
-  </div><div class="ui-page-header-details"><p class="ui-page-header-description">한국 증시 전망을 먼저 검증하고, 미국과 한국 반도체는 별도로 비교했어요. <a class="feb-link" href="#chipForecast">반도체 전망 바로 가기 ↓</a></p></div></div>
+  </div><div class="ui-page-header-details"><p class="ui-page-header-description">윌리엄스의 공개 차트에서 계산법을 추정했어요. <a class="feb-link" href="#williams">2월 인터뷰 검증 ↓</a> <a class="feb-link" href="#chipForecast">반도체 전망 바로 가기 ↓</a></p></div></div>
   <div class="ui-page-header-actions"><span class="asof"><svg><use href="#calendar"/></svg><time datetime="2026-12-11">2026. 12. 11.</time> 종가 기준</span></div>
 </div>
 <div class="cycle-section" id="cycles">
+<section id="curve" class="paper feb" aria-labelledby="curveTitle">
+<div class="feb-head"><div><span class="feb-kicker">윌리엄스 주기선　·　공개 차트 5장 비교</span><h2 id="curveTitle">예측선을 닮으면 주가도 맞힐까?</h2></div><span class="ui-badge variant-primary size-md">독립 추정</span></div>
+<p class="feb-text">아마존 차트에서 두 선은 거의 겹쳤어요. 같은 기간 실제 주가는 10.6% 내렸어요. <b>‘실제 주가’</b>를 눌러 차이를 확인해 보세요.</p>
+<div class="feb-grid">
+<div class="feb-left">
+<div class="feb-controls"><div class="ui-tab variant-switch size-md" role="group" aria-label="비교할 선" id="curveMode"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0">공개선 비교</button><button class="ui-tab-item" data-i="1">실제 주가</button><button class="ui-tab-item" data-i="2">한국·미국 전망</button></div></div>
+<div class="selector"><select id="curveExample" aria-label="공개 차트 선택"><option value="4">아마존 · 2020</option><option value="3">MS · 2021</option><option value="1">애플 · 2013.03</option><option value="0">애플 · 2013.02</option><option value="2">IBM · 2013</option></select><select id="curveMarket" aria-label="시장과 기준일" hidden><option>코스피 · 12/11</option><option>미국 SOX · 12/11</option><option>코스피 · 10/30</option></select><svg><use href="#arrow"/></svg></div></div>
+<div id="curveLegend"></div>
+<div class="plot" id="curvePlot" role="img"></div>
+<div class="tracktime"><input id="curveSlider" type="range" min="0" max="65" value="65" aria-label="차트 날짜 이동"><output for="curveSlider" id="curvePosition"></output></div>
+<p class="feb-meta" id="curveFoot"></p>
+</div>
+<aside class="feb-aside" aria-live="polite">
+<div id="curveChoice"><button type="button" data-i="1">21·42·63일 평균</button><button type="button" data-i="0">21·63일 가중</button></div>
+<h3 id="curveFinding"></h3><div id="curveStats"></div><p id="curveNote"></p>
+</aside>
+</div>
+<div class="feb-close"><b>66거래일 뒤 방향 적중</b><span>세 기간 평균 기준</span><span>코스피 <b>30/55</b>　늘 상승 30/55</span><span>미국 SOX <b>27/57</b>　늘 상승 41/57</span></div>
+<details id="curveStudy"><summary>무슨 공식을 썼고, 어디까지 믿을 수 있나요?</summary>
+<div class="feb-evidence"><div><h3>반년 전 가격에서 단서를 찾았어요</h3>
+<p>예측하려는 날짜에서 132거래일 전으로 돌아가요. 그날까지 21일, 42일, 63일 동안 각각 얼마나 올랐는지 구하고 세 값을 평균 내요. 66거래일 뒤를 그릴 때도 오늘보다 66거래일 앞선 과거 가격만 필요해요.</p>
+<p>2013년 세미나 차트에는 21일 수익률 한 번과 63일 수익률 두 번을 평균 내는 식이 더 가까웠어요. 두 식을 바꿔 보면 차이가 보여요. 같은 식 하나로 다섯 장의 표시값을 모두 맞히지는 못했어요.</p>
+<p>공개 이미지의 빨간 선 중심을 읽고 거래일에 맞췄어요. 상관계수는 1에 가까울수록 모양이 비슷하다는 뜻이에요. 0.997을 적중률 99.7%로 읽으면 안 돼요.</p>
+</div><div><h3>표시값을 소수 둘째 자리까지 비교했어요</h3>
+<div id="curveTable"></div>
+<p class="feb-meta">애플 2월은 기준일을 추정했고 두 애플 자료는 기간이 겹쳐요. MS는 화면에 이미 나타난 과거 구간이에요. MS에서 두 번째 식을 찾은 뒤 아마존에 적용했어요. 제품 버전과 설정 차이는 확인되지 않았어요.</p>
+</div></div>
+<h3>2월 중순까지 오른다는 전망과 같나요?</h3>
+<p>인터뷰 직전인 10월 30일에 시작하면 66거래일은 2월 4일에 끝나요. 12월 11일 기준으로 두 식을 적용하면 코스피 주기선은 모두 2월 15일에 기준일보다 낮아요. 윌리엄스가 인터뷰에서 이 지표만 썼는지는 알 수 없어요.</p>
+<p class="feb-meta">2011년 12월 이후 겹치지 않는 66거래일 구간을 2026년 12월 11일부터 거꾸로 나눴어요. 주기선의 끝이 시작보다 높은지로 방향을 판정했어요. 전환점은 구간 안에서 양쪽 움직임이 가장 큰 고점과 저점을 하나씩 골랐어요. 양쪽 변동이 3% 이상인 실제 전환점과 같은 유형으로 ±5거래일이면 적중이에요. 비교 기준은 서로 다른 모든 구간을 짝지은 결과예요.</p>
+<div class="cy-links"><a href="https://trade-futures.com/lwjbwebinar/lwjbwebinar.pdf#page=31" target="_blank" rel="noopener">세미나 31~33쪽 ↗</a><a href="https://help.stockcharts.com/charts-and-tools/stockchartsacp/stockchartsacp-plug-ins/larry-williams-stock-trading-starter-pack-plug-in#williams_cycle_forecast" target="_blank" rel="noopener">아마존 원본 ↗</a><a href="https://articles.stockcharts.com/article/articles-chartwatchers-2023-08-predicting-tomorrows-price-mov-202/" target="_blank" rel="noopener">MS 원본 ↗</a><a href="https://github.com/box3101/box3101.github.io/tree/master/chip-note/method" target="_blank" rel="noopener">계산식과 재현 코드 ↗</a></div>
+</details>
+</section>
 <section id="williams" class="paper feb" aria-labelledby="febTitle">
 <div class="feb-head"><div><span class="feb-kicker">래리 윌리엄스 인터뷰 검증　·　코스피 일봉과 주봉</span><h2 id="febTitle">2월 중순까지 오를까?</h2></div><span class="ui-badge variant-warning size-md">실제 결과 대기</span></div>
-<p class="feb-text">윌리엄스는 12월 7일 전후에 한국 증시가 반등해 2027년 2월 중순까지 오를 수 있다고 봤어요. 정확한 고점 날짜는 말하지 않았어요. 아래 선은 칩노트가 독립적으로 계산했어요.</p>
+<p class="feb-text">윌리엄스는 12월 7일 전후에 한국 증시가 반등해 2027년 2월 중순까지 오를 수 있다고 봤어요. 정확한 고점 날짜는 말하지 않았어요. 아래는 칩노트의 기존 푸리에 모형이에요. <a class="feb-link" href="#curve">공개선 추정식과 비교 ↑</a></p>
 <div class="feb-grid">
 <div class="feb-left">
 <div class="feb-controls"><div class="ui-tab variant-switch size-md" role="group" aria-label="전망을 다시 계산할 시점" id="febWhen"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0">촬영 직전</button><button class="ui-tab-item" data-i="1">12월 4일</button><button class="ui-tab-item" data-i="2">12월 11일</button></div></div>
@@ -53,12 +87,12 @@
 <p id="febTest"></p>
 </aside></div>
 <div class="feb-close"><b>실제 코스피 종가</b><span>12/07　5,223.94</span><span>→　12/11　5,064.32</span><strong>−3.06%</strong><span>7일 종가를 밑돌았어요. 2월은 아직 확인할 수 없어요.</span></div>
-<details id="febEvidence"><summary>어떻게 더 비슷하게 만들었을까?</summary>
+<details id="febEvidence"><summary>기존 주기 모형 76가지와 비교하기</summary>
 <div class="feb-evidence">
 <div><h3>공개 예시로 계산 조건을 고른 결과</h3>
-<p>애플과 마이크로소프트 그림에서 읽은 전환 시기 3곳을 기준으로, 분석 기간과 주기 선택 방식, 비중을 바꿔 76가지 조합을 비교했어요. 그중 2개 조합이 세 구간 중 두 곳을 맞혔어요.</p>
+<p>애플과 마이크로소프트 그림에서 읽은 전환 시기 3곳을 기준으로, 분석 기간과 주기 선택 방식, 비중을 바꿔 76가지 조합을 비교했어요. MS 차트의 연도를 바로잡아 다시 계산하니 한 조합이 세 구간을 모두 맞혔어요.</p>
 <div id="febPublic"></div><p>가장 가까운 조합은 21개월을 보고, 반복되는 주기 3개를 같은 크기로 섞었어요. 한 종목으로 조건을 고르고 다른 종목에 적용하면 <b>세 곳 모두 빗나갔어요.</b> 공개 차트에 맞춰 얻은 결과를 새 시장에 그대로 쓰기 어려운 이유예요.</p>
-<p class="feb-meta">애플 기준일은 종가로 추정했고 MS는 6월 1일과 8월 1일로 가정했어요. 공개 시기 범위와 추가 검증은 코드에 기록했어요.</p></div>
+<p class="feb-meta">애플 기준일은 종가로 추정했고 MS는 2021년 6월 1일과 8월 2일로 가정했어요. 공개 시기 범위와 추가 검증은 코드에 기록했어요.</p></div>
 <div><h3>촬영 직전에 코스피를 봤다면</h3>
 <p>촬영일은 2026년 11월 2일이에요. 당일 종가를 알았는지 불분명해서 10월 30일 종가까지만 썼어요. 일봉 기본 66거래일은 2월 4일에 끝나고, 주봉 13주는 1월 29일에 끝나요.</p>
 <div id="febCompare"></div>
@@ -128,15 +162,15 @@
 <details class="paper cy-more" id="cyRE"><summary class="ui-accordion-trigger"><svg><use href="#book"/></svg>윌리엄스 유료판의 애플·MS 사례와 비교</summary>
 <div><h3>공개된 동작과 직접 정한 가정</h3>
 <p>윌리엄스의 공개 설명에서는 단기 주기 3개를 합쳐 일봉 기본값인 66거래일 앞까지 전환점을 살펴봐요. 유가·수급·실적 등 그래프 5개를 합산한다는 근거는 찾지 못했어요. 주기를 찾는 계산법, 분석 기간, 가중치, 과거 선의 수정 규칙은 공개 예시만으로 확정할 수 없어요.</p>
-<p>칩노트는 최근 1년의 로그 가격에서 직선 추세를 뺀 다음 푸리에 분석으로 강한 주기 3개를 찾아요. 각 주기의 진폭과 진행 위치를 연장하고 기준일을 0%로 맞췄어요. 일봉은 252거래일을 보고 66거래일 앞까지, 주봉은 52주를 보고 13주 앞까지 그려요.</p>
+<p>이전 푸리에 모형은 최근 1년의 로그 가격에서 직선 추세를 뺀 다음 푸리에 분석으로 강한 주기 3개를 찾아요. 각 주기의 진폭과 진행 위치를 연장하고 기준일을 0%로 맞췄어요. 일봉은 252거래일을 보고 66거래일 앞까지, 주봉은 52주를 보고 13주 앞까지 그려요.</p>
 <h3>추가 대조에서 차이가 난 애플 사례</h3>
 <p>설명서 21쪽의 애플 차트에서 마지막 종가 266.29달러를 2019년 11월 19일로 추정했어요. 공개 그림은 12월에 바닥을 그린 뒤 1월에 다시 올라와요. 같은 날짜까지의 가격으로 계산한 기본 모형은 2020년 1월 14일을 저점으로 잡았어요.</p>
 <div id="turnApple"></div>
 <p>그림을 읽은 시기라 하루 단위의 오차는 계산하지 않았어요. 예시의 유료판은 버전 11로, 현재 제품과 구현이 같다는 보장도 없어요.</p>
 <h3>마이크로소프트에서 후보를 하나만 고르면</h3>
-<p>2022년 6월 초와 8월 초를 각각 6월 1일과 8월 1일로 가정했어요. 공개 해설의 ‘8월 말 고점’과 ‘10월 초 저점’을 같은 종류의 모든 전환점과 비교했어요. 표의 날짜는 칩노트 계산값이에요.</p>
+<p>원본이 2021년 12월 2일인 것을 확인해 2022년으로 잘못 잡았던 비교 연도를 고쳤어요. 6월과 8월 첫 거래일인 6월 1일과 8월 2일을 기준으로 잡았어요. 공개 해설의 ‘8월 말 고점’과 ‘10월 초 저점’을 같은 종류의 모든 전환점과 비교했어요. 표의 날짜는 칩노트 계산값이에요.</p>
 <div id="cyReplica"></div>
-<p>모든 후보를 뒤져 보면 1년 모형에서 두 시기가 겹쳐요. 하지만 가장 뚜렷한 전환점 하나씩만 고르면 7월 25일 고점과 10월 3일 저점이에요. 8월 말 고점은 빗나갔어요. 이 대조만으로 원본 산식을 복원했다고 볼 수 없어요.</p>
+<p>기본 1년 모형은 7월 20일 고점과 9월 17일 저점을 골랐어요. 세 기간을 모두 살펴도 해당 시기에 들어온 전환점은 없었어요.</p>
 <div class="cy-links"><a href="https://www.sierrachart.com/Download.php?Folder=SupportBoard&amp;download=51261#page=21" target="_blank" rel="noopener">애플 원본 그림 ↗</a><a href="https://articles.stockcharts.com/article/articles-chartwatchers-2023-08-predicting-tomorrows-price-mov-202/" target="_blank" rel="noopener">윌리엄스 예시 ↗</a><a href="https://github.com/box3101/box3101.github.io/tree/master/chip-note/method" target="_blank" rel="noopener">역설계 기록과 코드 ↗</a><button onclick="sources.showModal()">데이터 출처</button></div></div>
 </details>
 <details class="paper cy-more" id="priceExperiment"><summary class="ui-accordion-trigger"><svg><use href="#trend"/></svg>주가 등락률도 계산하면 어떻게 될까?</summary>
