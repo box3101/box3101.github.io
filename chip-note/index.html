@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fc"><title>칩노트 · 반도체 3개월 전망과 실적</title>
+<link rel="icon" href="chip.svg"><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="outlook.css"><script defer src="outlook.js"></script>
+</head><body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.5L20 12 6.5 19.5Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="idea" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C10 6 4.7 11 4.7 15a7.3 7.3 0 0 0 14.6 0C19.3 11 14 6 12 2Z"/><path d="M9 15c0 1.5 1.3 2.8 3 2.8"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M4 19V9h3v10zm7 0V4h3v15zm7 0v-6h3v6z"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+</defs></svg>
+<header><div class="wrap top"><a class="brand" href="#top"><img src="chip.svg" width="35" height="35" alt="">칩노트</a>
+<nav aria-label="그래프 바로가기"><a href="#outlook" class="active">3개월 전망</a><a href="#demand">수요·이익</a><a href="#earn">실적·주가</a><a href="#lab">기대치</a><a href="#oil">유가</a><a href="#after">발표 후</a></nav>
+<button type="button" class="src" onclick="sources.showModal()"><svg><use href="#book"/></svg>자료 출처</button></div></header>
+<main class="wrap" id="top">
+<section id="outlook">
+<div class="hero"><div><div class="edate">2026. 12. 13. 분석　·　2027년 3월 중순까지</div>
+<h1>반도체, <br class="mobile"><em>지금이 바닥일까?</em></h1>
+<p>미국은 반등, 한국은 횡보 후 반등 쪽에 조금 더 무게를 둬요. <br class="wide">두 시장 모두 11월 저점을 지켰지만, 최근 20일 평균 가격 아래에 있어요.</p></div><img alt="" src="mascot.svg"></div>
+<article class="paper outlookcard">
+<div class="charttop"><div><h2>한 달간 주가 흐름</h2><small>11월 11일 ~ 12월 11일 · 현지 종가</small></div>
+<div class="seg" id="markets" role="group" aria-label="가격 비교 종목"><button data-i="0">한·미 비교</button><button data-i="1">SOXX</button><button data-i="2">한국 ETF</button><button data-i="3">삼성전자</button><button data-i="4">하이닉스</button></div></div>
+<div class="marketgrid"><div class="plots">
+<div class="rlegend"><span><i class="line blue"></i><span id="labA"></span> <b id="valA"></b></span><span><i class="line wti"></i><span id="labB"></span> <b id="valB"></b></span></div>
+<div class="plot" id="marketplot"></div>
+<div class="tracktime"><input type="range" id="daypick" min="0" max="22" value="22" aria-label="한 달간 주가 비교 날짜"><output for="daypick" id="daylabel"></output></div>
+<p class="helper" id="marketinfo"></p></div>
+<aside class="outbox"><div class="sky" id="opinion">3개월 전망 · 확신도 중간 이하</div>
+<div id="outtext" aria-live="polite"></div>
+<div class="seg" id="scenario" role="group" aria-label="반도체 전망 시나리오"><button data-i="0">기본</button><button data-i="1">강한 반등</button><button data-i="2">추가 하락</button></div>
+<div id="pathview" aria-live="polite"></div></aside></div>
+<details class="levels"><summary>11월 저점과 20일 평균 가격 확인하기</summary><div id="leveltable"></div>
+<p class="fine">11월 저점은 장중 최저가, 평균선은 12월 11일까지의 20거래일 종가 평균이에요. 기업의 실적이나 뉴스가 바뀌면 해석도 달라질 수 있어요.</p></details>
+</article>
+</section>
+<section id="demand"><div class="subtitle"><div class="stamp sea"><svg><use href="#bars"/></svg></div><div><h2>실제로 주문이 줄었을까?</h2><p>미국 AI 서버 수요는 강해요. PC와 일부 소비자용 메모리에서는 이미 약해졌어요.</p></div></div>
+<div class="paper demandgrid">
+<div class="checks"><h3>수요를 보여주는 다섯 가지 신호</h3>
+<details open><summary><span>빅테크 AI 투자</span><b class="warn">일부 지연</b></summary><p>구글의 모회사 알파벳은 내년 설비투자를 크게 늘리겠다고 했어요. 다만 엔스케일은 자금이 부족해 미국 데이터센터 공사를 잠시 멈췄어요. 트렌드포스는 2027년 AI 서버 출하량 증가율 전망을 36%에서 약 30%로 낮췄어요.</p></details>
+<details><summary><span>메모리 거래 가격</span><b class="warn">품목별 차이</b></summary><p>12월 9일 기준 서버용 D램 계약 가격은 소폭 올랐지만, 바로 사고파는 현물 가격은 하락 폭이 커졌어요. 11월 메모리카드·USB용 낸드 한 품목의 계약 가격은 전월보다 8% 내렸어요.</p></details>
+<details><summary><span>AI용 메모리 주문</span><b class="good">장기 물량 확보</b></summary><p>10월 실적 발표에서 삼성전자는 2027년 HBM 물량 협상을 마쳤고, SK하이닉스는 2027~28년 전체 생산능력의 절반 이상을 장기계약으로 확보했다고 밝혔어요. 공개 자료에서 대규모 HBM 취소는 확인되지 않았어요. 개별 주문의 연기 여부는 공개되지 않을 수 있어요.</p></details>
+<details><summary><span>반도체 재고</span><b class="warn">금액 증가</b></summary><p>3분기 말 삼성전자 반도체 부문과 SK하이닉스의 재고 금액은 전년 대비 48.5% 늘었어요. 그중 약 73%는 생산 중인 제품이에요. 판매가 안 된 완제품이 얼마나 쌓이는지 따로 봐야 해요.</p></details>
+<details><summary><span>판매와 수출</span><b class="good">매출 증가</b></summary><p>엔비디아의 최근 분기 데이터센터 매출은 전년 대비 110% 늘었고, 브로드컴은 다음 회계연도 AI 반도체 매출 전망을 1,150억 달러에서 1,250억 달러로 높였어요. 한국의 12월 1~10일 반도체 수출액은 181억 달러로 동기간 최대였어요. 가격이 올라도 수출액이 늘 수 있어요.</p></details>
+</div>
+<div class="revisions"><h3>이익 전망도 주가만큼 떨어졌을까?</h3>
+<p class="helper">회사 이름을 누르면 이익을 예상한 기간이 보여요.</p>
+<div class="rcols"><span>기업</span><span>주가 변화</span><span>예상 이익 변화</span></div><div id="epsrows"></div><div class="epsinfo" id="epsinfo" aria-live="polite"></div>
+<p class="fine">주가는 11월 12일에서 12월 11일까지의 변화예요. 예상 이익은 증권사들이 예상한 주당순이익의 30일간 변화예요. 기업마다 기준 기간이 달라요.</p>
+</div></div>
+<div class="paper futuregrid">
+<div><h2>주가는 2년 뒤를 볼까?</h2><p>정해진 시차는 없어요. 당장 버는 돈이 늘어도, 그 이익이 얼마나 오래갈지에 대한 생각이 바뀌면 주가가 먼저 움직일 수 있어요.</p><p class="fine">미래에셋증권의 SK하이닉스 영업이익 추정 사례예요. 한 증권사의 예상이며 환율 가정 변화도 포함돼요.</p></div>
+<div><div class="seg" id="future" role="group" aria-label="연간 이익과 전망 수정 폭"><button data-i="0">연간 예상 이익</button><button data-i="1">전망을 얼마나 바꿨나</button></div><div id="futbars"></div><p class="helper" aria-live="polite" id="futhelp"></p></div></div>
+<aside class="nextup"><div><span class="nextdate">다음 확인 일정　·　한국시간 12월 18일 오전 6시 30분</span><h3>마이크론 실적 설명회</h3><p>다음 분기 매출 전망을 시장 예상인 <b>약 674억 달러</b>와 비교해 보세요. 서버용 D램 가격과 HBM 주문이 유지되는지도 중요해요.</p></div><button onclick="sources.showModal()" class="sourcebtn">자료와 계산법</button></aside>
+</section>
+<section id="earn">
+<div class="subtitle"><div class="stamp"><svg><use href="#idea"/></svg></div><div><h2>이익이 줄었는데 주가는 왜 올랐을까?</h2><p>사람들이 일부러 반대로 움직이는 건 아니에요. 주가는 앞으로 벌 돈에 대한 기대를 먼저 담아요.</p></div></div>
+<article class="paper mainchart">
+<div class="charttop">
+<div class="companies" id="companies" role="group" aria-label="기업 선택"><button data-i="0" aria-pressed="true">SK하이닉스</button><button data-i="1">마이크론</button></div>
+<div id="period" class="seg" role="group" aria-label="살펴볼 시기"><button data-i="0" aria-pressed="true">2019년</button><button data-i="1">2023년</button><button data-i="2">최근</button></div>
+</div>
+<div class="focusgrid">
+<div class="plots">
+<div class="charttitle"><span><i class="square"></i>분기 영업이익 <small id="punit"></small></span><b id="pchange"></b></div>
+<div id="profitplot" class="plot"></div>
+<div class="charttitle"><span><i class="line"></i>주가 <small id="sunit"></small></span><b id="schange"></b></div>
+<div id="stockplot" class="plot"></div>
+<div class="timebar"><button id="playtime" aria-label="시간 순서로 재생"><svg><use href="#play"/></svg><span>재생</span></button><input id="when" type="range" min="1" max="7" value="5" aria-label="3개월 구간 선택"><span id="seldate"></span></div>
+</div>
+<aside class="explain" aria-live="polite">
+<div id="timespan"></div><h2 id="insight"></h2>
+<dl><div><dt>영업이익</dt><dd id="earnpair"></dd></div><div><dt>주가</dt><dd id="pxpair"></dd></div></dl>
+<div class="story"><h3><svg><use href="#idea"/></svg>어떻게 읽을까?</h3><p id="reason"></p><a class="lablink" href="#lab">예상 이익 바꿔 보기</a></div>
+</aside></div>
+<p class="micro"><svg><use href="#info"/></svg><span>막대나 점을 누르면 두 시점이 함께 바뀌어요. 3개월마다 월말 주가와 그때까지 발표된 가장 최근 분기 이익을 비교했어요.</span></p>
+</article>
+</section>
+<section id="lab"><div class="subtitle"><div class="stamp"><svg><use href="#tune"/></svg></div><div><h2>같은 70억인데 왜 반응이 다를까?</h2><p>지난 분기엔 100억 원을 벌었고, 이번엔 70억 원을 벌었다고 해볼게요.</p></div></div>
+<article class="paper labgrid">
+<div class="exp"><div class="labhead"><label for="expect">사람들이 예상한 이익</label><output id="guessed" for="expect"></output></div>
+<input type="range" min="30" max="120" value="50" step="5" id="expect">
+<div class="ticks"><span>30억</span><span>120억</span></div>
+<div class="presets" id="presets"><button data-i="50">50억 예상</button><button data-i="70">70억 예상</button><button data-i="90">90억 예상</button></div>
+<div id="barset"></div></div>
+<div class="result" aria-live="polite"><div class="tag">가상 실험</div><h3 id="gaptitle"></h3><p id="reaction"></p><div class="fine">다른 조건이 같다고 본 예시예요. 실제 주가는 다음 분기 전망이나 금리 변화에도 움직여요.</div></div></article></section>
+<section id="oil"><div class="subtitle"><div class="stamp sea"><svg><use href="#drop"/></svg></div><div><h2>유가가 먼저 움직였을까?</h2><p>미국 원유 가격과 반도체 주가가 같은 방향으로 움직인 달을 세어 봤어요.</p></div></div>
+<article class="paper oil">
+<div class="settings"><div class="seg" id="assets" role="group" aria-label="유가와 비교할 종목"><button data-i="2">미국 반도체</button><button data-i="0">SK하이닉스</button><button data-i="1">마이크론</button></div>
+<div class="seg" id="years" role="group" aria-label="유가 비교 기간"><button data-i="12">1년</button><button data-i="36">3년</button><button data-i="120">10년</button></div></div>
+<div class="oiltools"><div class="legends"><span><i class="line wti"></i><strong id="odate"></strong> <b id="oval"></b></span><span><i class="line blue"></i><strong id="sdate"></strong> <b id="sval"></b></span></div><div id="mode" class="seg" role="group" aria-label="유가 그래프 표시 방법"><button data-i="0">전체 흐름</button><button data-i="1">월별 등락률</button></div></div>
+<div id="oilplot" class="plot"></div>
+<input type="range" id="pick" aria-label="유가 그래프의 날짜 선택" min="0" max="36" value="36">
+<div class="oilbottom"><div><h3>유가를 얼마나 앞서 볼까요?</h3><div class="seg" id="delay" role="group" aria-label="먼저 비교할 유가 시점"><button data-i="0">같은 달</button><button data-i="1">1개월 전</button><button data-i="2">2개월 전</button><button data-i="3">3개월 전</button></div>
+<p class="fine" id="lagtext"></p></div><div class="ratio" aria-live="polite"><p id="hits"></p><div id="dots"></div><p id="hitnote"></p></div></div>
+<p class="micro"><svg><use href="#info"/></svg><span><span id="oilguide"></span>유가는 미국 서부텍사스산 원유(WTI) 월평균, 주가는 월말 종가예요. 같은 방향으로 움직여도 원인이 같다고 볼 수는 없어요.</span></p>
+</article></section>
+<section id="after"><div class="subtitle"><div class="stamp melon"><svg><use href="#bars"/></svg></div><div><h2>최근 실적 발표 뒤엔 어땠을까?</h2><p>발표 직전 종가에서 얼마나 올랐는지, 얼마나 내렸는지 비교해 보세요.</p></div></div>
+<article class="paper recent"><div class="daytitle"><div class="seg" id="horizon" role="group" aria-label="발표 후 비교 종가"><button data-i="4">첫날</button><button data-i="5">5거래일째</button><button data-i="6">12월 11일</button></div><span id="daynote"></span></div>
+<div id="eventchart"></div><p class="micro"><svg><use href="#info"/></svg><span id="eventmemo"></span></p></article></section>
+<div class="archives"><a href="Semiconductor_Cycles_10Y.html"><small>10년 비교 · 40개 구간</small><strong>실적이 꺾인 뒤 3개월 수익률</strong></a><a href="SOXX_20261211.html"><small>미국 반도체 · 과거 사례</small><strong>SOXX 반등과 래리 윌리엄스의 분석법</strong></a></div><footer><span>칩노트　·　2026년 12월 13일 기준</span><button class="src" onclick="sources.showModal()"><svg><use href="#book"/></svg>자료 출처</button></footer>
+</main>
+<dialog id="sources" aria-labelledby="srctitle"><div class="dialogtop"><h2 id="srctitle">자료와 계산 방법</h2><button id="close" aria-label="닫기" onclick="sources.close()">×</button></div><div id="refs"></div></dialog>
+</body></html>
