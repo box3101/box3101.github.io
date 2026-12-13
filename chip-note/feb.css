@@ -1,0 +1,56 @@
+.feb{margin:0 0 var(--gap);word-break:keep-all}
+.feb-link,.feb-kicker{color:var(--color-primary-dark);font-weight:650}
+.feb-link{display:inline-block;white-space:nowrap}
+.feb-kicker{display:block;font-size:14px;margin-bottom:6px}
+.feb h2{font-size:22px;line-height:1.35}
+.feb-head,.feb-controls,.feb-close,#febLegend,#febLegend span,.feb-grid .tracktime,#febVerdict dl>div{display:flex;align-items:center;gap:10px}
+.feb-head,.feb-controls,.feb-grid .tracktime,#febVerdict dl>div{justify-content:space-between}
+.feb p{font-size:15px;line-height:1.6;color:var(--color-text-primary)}
+.feb .feb-text{margin-top:8px;color:var(--color-text-dark)}
+.feb-grid,.feb-evidence{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(322px,1fr);gap:25px;margin:20px 0 14px}
+.feb-evidence{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.feb-evidence>div,.feb-left{min-width:0}
+.feb-controls{flex-wrap:wrap;gap:7px}
+.feb-controls .ui-tab.variant-switch.size-md .ui-tab-item{font-size:14px}
+.feb-controls .selector select{width:153px;height:38px;font-size:14px}
+.feb-aside{background:var(--color-surface);padding:19px;border:1px solid var(--color-border-light);border-radius:9px}
+.feb h3{font-size:17px;line-height:1.42;margin:0 0 7px}
+.feb-aside h3{font-size:19px}
+#febVerdict dl{padding:12px 0;border-block:1px solid var(--ln);margin:13px 0;display:grid;gap:6px}
+#febVerdict dt{font-size:14px;color:var(--mut)}
+#febVerdict dd{margin:0;font-size:16px;font-weight:650}
+#febTest,.feb p.feb-meta{font-size:14px;color:var(--mut)}
+#febLegend{margin:12px 0 3px;font-size:14px;gap:15px;flex-wrap:wrap}
+#febLegend span{gap:6px}
+#febLegend i{width:17px;border-top:3px solid #3c69db}
+#febLegend span:nth-child(2) i{border-top:3px dashed #c66b32}
+#febLegend span:last-child i{width:11px;height:11px;border:1px solid #88caba;background:#e3f3f0;border-radius:2px}
+#febLegend [hidden]{display:none}
+#febPlot{height:203px;margin:0}
+#febPlot svg{pointer-events:none}
+#febPlot text{font-size:13px}
+.feb-grid .tracktime{margin:0 0 6px}
+#febRange{flex:1}
+#febPosition{font-size:14px;white-space:nowrap;font-weight:600;min-width:119px;text-align:right}
+.feb-close{font-size:14px;color:var(--color-text-dark);line-height:1.5;gap:5px 12px;flex-wrap:wrap;border-block:1px solid var(--ln);padding:13px 0}
+.feb-close strong{color:var(--down)}
+.feb-close span:last-child{color:var(--mut);margin-left:7px}
+#febEvidence summary{margin:0;cursor:pointer;list-style:none;font-weight:650;padding:17px 0 0;display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--color-text-heading)}
+#febEvidence summary:after{content:"";display:block;transform:rotate(45deg);border-right:2px solid #8995a7;border-bottom:2px solid #8995a7;width:8px;height:8px;margin-right:6px}
+#febEvidence[open] summary:after{transform:rotate(225deg)}
+#febEvidence p+p{margin-top:8px}
+.feb-evidence .turn-table{margin:12px 0}
+.feb-evidence .turn-table table{width:100%}
+@media(max-width:980px){.feb-grid{gap:14px}.feb-aside{padding:14px}.feb-controls .ui-tab.variant-switch.size-md .ui-tab-item{padding:0 7px}.feb-evidence{gap:18px}}
+@media(max-width:855px){.feb-grid,.feb-evidence{grid-template-columns:1fr}.feb-grid{margin-top:14px}.feb-close span:last-child{margin:0}.feb-controls .ui-tab.variant-switch.size-md .ui-tab-item{padding:0 10px}}
+@media(max-width:540px){
+.feb{position:relative}.feb-kicker{font-size:13px;margin-bottom:8px}.feb-head{display:block}.feb-head>.ui-badge{display:none}
+.feb h2{font-size:19px}.feb p{font-size:14px}.feb .feb-text{font-size:15px}.feb-aside h3{font-size:17px}
+#febWhen{width:100%}.feb-controls .ui-tab.variant-switch.size-md .ui-tab-item{padding:0 6px;font-size:14px;flex:1}.feb-controls .selector,.feb-controls .selector select{width:100%}
+#febLegend{font-size:13px;gap:10px}#febLegend span{gap:4px}#febLegend i{width:14px}
+#febPlot{height:184px}#febPlot text{font-size:12px}
+#febPosition{font-size:13px;min-width:99px}
+.feb-close{font-size:13px;gap:5px}.feb-close b{width:100%}
+.feb-evidence .turn-table .ui-table :is(td,th){padding:7px 3px;font-size:13px}
+#febVerdict dd{font-size:15px}
+}

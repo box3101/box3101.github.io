@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="outlook.css"><link rel="stylesheet" href="dashboard.css"><script defer src="outlook.js"></script>
 <link rel="stylesheet" href="cycles.css"><script defer src="cycle-data.js"></script><script defer src="cycles.js"></script>
 <link rel="stylesheet" href="turns.css"><script defer src="timing-data.js"></script><script defer src="turns.js"></script>
+<link rel="stylesheet" href="feb.css"><script defer src="feb-data.js"></script><script defer src="feb.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -30,11 +31,45 @@
 <div class="ui-page-header size-md">
   <div class="ui-page-header-main"><div class="ui-page-header-title-row">
     <h1 class="ui-page-header-title">반도체 시장 전망</h1><span class="ui-badge variant-primary shape-pill size-md">3개월</span>
-  </div><div class="ui-page-header-details"><p class="ui-page-header-description">기본 모형은 미국과 한국 모두 2월 초를 고점 후보로 봐요. 하지만 계산법을 바꾸면 시기가 달라져요. 지금이 바닥이라는 근거도 약해요.</p></div></div>
+  </div><div class="ui-page-header-details"><p class="ui-page-header-description">한국 증시 전망을 먼저 검증하고, 미국과 한국 반도체는 별도로 비교했어요. <a class="feb-link" href="#chipForecast">반도체 전망 바로 가기 ↓</a></p></div></div>
   <div class="ui-page-header-actions"><span class="asof"><svg><use href="#calendar"/></svg><time datetime="2026-12-11">2026. 12. 11.</time> 종가 기준</span></div>
 </div>
 <div class="cycle-section" id="cycles">
-<section class="turn-space" aria-label="전환점 분석">
+<section id="williams" class="paper feb" aria-labelledby="febTitle">
+<div class="feb-head"><div><span class="feb-kicker">래리 윌리엄스 인터뷰 검증　·　코스피 일봉과 주봉</span><h2 id="febTitle">2월 중순까지 오를까?</h2></div><span class="ui-badge variant-warning size-md">실제 결과 대기</span></div>
+<p class="feb-text">윌리엄스는 12월 7일 전후에 한국 증시가 반등해 2027년 2월 중순까지 오를 수 있다고 봤어요. 정확한 고점 날짜는 말하지 않았어요. 아래 선은 칩노트가 독립적으로 계산했어요.</p>
+<div class="feb-grid">
+<div class="feb-left">
+<div class="feb-controls"><div class="ui-tab variant-switch size-md" role="group" aria-label="전망을 다시 계산할 시점" id="febWhen"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0">촬영 직전</button><button class="ui-tab-item" data-i="1">12월 4일</button><button class="ui-tab-item" data-i="2">12월 11일</button></div></div>
+<div class="selector"><select id="febMethod" aria-label="코스피 비교 모형"><option>기존 주봉</option><option>기본 일봉</option><option>반복성 일봉</option><option>사례 맞춤 일봉</option></select><svg><use href="#arrow"/></svg></div></div>
+<div id="febLegend"><span><i></i>기본 예측 구간</span><span id="febExtend"><i></i>사후 연장</span><span><i></i>2월 중순</span></div>
+<div class="plot" id="febPlot" role="img"></div>
+<div class="tracktime"><input id="febRange" type="range" min="0" max="16" value="15" aria-label="코스피 예상 시기 살펴보기"><output id="febPosition" for="febRange"></output></div>
+<p id="febCaption" class="feb-meta"></p>
+</div>
+<aside class="feb-aside" aria-live="polite">
+<h3 id="febResult"></h3><p id="febRead"></p>
+<div id="febVerdict"></div>
+<p id="febTest"></p>
+</aside></div>
+<div class="feb-close"><b>실제 코스피 종가</b><span>12/07　5,223.94</span><span>→　12/11　5,064.32</span><strong>−3.06%</strong><span>7일 종가를 밑돌았어요. 2월은 아직 확인할 수 없어요.</span></div>
+<details id="febEvidence"><summary>어떻게 더 비슷하게 만들었을까?</summary>
+<div class="feb-evidence">
+<div><h3>공개 예시로 계산 조건을 고른 결과</h3>
+<p>애플과 마이크로소프트 그림에서 읽은 전환 시기 3곳을 기준으로, 분석 기간과 주기 선택 방식, 비중을 바꿔 76가지 조합을 비교했어요. 그중 2개 조합이 세 구간 중 두 곳을 맞혔어요.</p>
+<div id="febPublic"></div><p>가장 가까운 조합은 21개월을 보고, 반복되는 주기 3개를 같은 크기로 섞었어요. 한 종목으로 조건을 고르고 다른 종목에 적용하면 <b>세 곳 모두 빗나갔어요.</b> 공개 차트에 맞춰 얻은 결과를 새 시장에 그대로 쓰기 어려운 이유예요.</p>
+<p class="feb-meta">애플 기준일은 종가로 추정했고 MS는 6월 1일과 8월 1일로 가정했어요. 공개 시기 범위와 추가 검증은 코드에 기록했어요.</p></div>
+<div><h3>촬영 직전에 코스피를 봤다면</h3>
+<p>촬영일은 2026년 11월 2일이에요. 당일 종가를 알았는지 불분명해서 10월 30일 종가까지만 썼어요. 일봉 기본 66거래일은 2월 4일에 끝나고, 주봉 13주는 1월 29일에 끝나요.</p>
+<div id="febCompare"></div>
+<p>일봉은 12월 7일과 2월 15일, 주봉은 각 날짜에 가까운 12월 11일과 2월 12일을 비교했어요. 중간에 하락해도 끝의 선이 더 높으면 ‘상승’이에요. 윌리엄스가 말한 상승세와 얼마나 비슷한지 보려는 단순 기준이에요.</p>
+<p class="feb-meta">표의 적중 수는 2011년 12월 이후 촬영 직전까지, 같은 길이의 과거 구간에서 모형이 위 두 시점 사이의 방향을 맞힌 횟수예요. 같은 자료를 여러 설정으로 계산해 독립적인 투표로 볼 수 없어요.</p></div>
+</div>
+<div class="cy-links"><a href="https://www.youtube.com/watch?v=K0hJd_zg-mc&amp;t=310s" target="_blank" rel="noopener">인터뷰 5분 10초 ↗</a><a href="https://www.newsis.com/sokbo/new_view.htm?flag=alist_f&amp;id=NISX20261106_0003857962" target="_blank" rel="noopener">발언 확인 ↗</a><a href="https://github.com/box3101/box3101.github.io/tree/master/chip-note/method" target="_blank" rel="noopener">REA 검증 기록 ↗</a><a href="https://github.com/FinanceData/fdr_krx_data_cache/tree/feadd8a549fe59014d3d5bd317201392d10f198c/data/index/year_ks11" target="_blank" rel="noopener">코스피 원자료 ↗</a></div>
+</details>
+</section>
+
+<section class="turn-space" id="chipForecast" aria-label="전환점 분석">
 <div class="marketgrid turn-grid">
 <article class="paper turn-main">
   <div class="model-top">

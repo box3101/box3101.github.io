@@ -1,0 +1,94 @@
+{
+  "basis": "Public image and article windows only. These are interpretations, not vendor data.",
+  "modeOrder": [
+    "base",
+    "half",
+    "double",
+    "flex",
+    "stable",
+    "equal",
+    "quick",
+    "shortEqual"
+  ],
+  "fit": [
+    [
+      "apple",
+      "aapl",
+      "2019-11-19",
+      1,
+      "2019-12-01",
+      "2019-12-31"
+    ],
+    [
+      "june",
+      "msft",
+      "2022-06-01",
+      0,
+      "2022-08-21",
+      "2022-08-31"
+    ],
+    [
+      "august",
+      "msft",
+      "2022-08-01",
+      1,
+      "2022-10-01",
+      "2022-10-10"
+    ]
+  ],
+  "checks": [
+    [
+      "novpeak",
+      "aapl",
+      "2019-11-19",
+      0,
+      "2019-11-20",
+      "2019-11-30"
+    ],
+    [
+      "octpeak",
+      "msft",
+      "2022-08-01",
+      0,
+      "2022-10-21",
+      "2022-10-31"
+    ]
+  ],
+  "rules": {
+    "publicHorizon": 66,
+    "ranking": [
+      "most fits",
+      "smallest total calendar gap (missing = 90)",
+      "modeOrder"
+    ],
+    "mainOrigin": "2026-10-30",
+    "rise": [
+      26,
+      71
+    ],
+    "lastWeek": [
+      66,
+      71
+    ],
+    "decLow": [
+      23,
+      29
+    ],
+    "highWindow": [
+      68,
+      75
+    ],
+    "extendTo": 75,
+    "backtestStart": "2011-12-11",
+    "backtestEnd": "2026-10-30",
+    "compareAgainst": "always up",
+    "holidayAssumptions": [
+      "2026-12-25",
+      "2026-12-31",
+      "2027-01-01",
+      "2027-02-08",
+      "2027-02-09",
+      "2027-03-01"
+    ]
+  }
+}
