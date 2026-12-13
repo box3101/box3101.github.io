@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="turns.css"><script defer src="timing-data.js"></script><script defer src="turns.js"></script>
 <link rel="stylesheet" href="feb.css"><script defer src="feb-data.js"></script><script defer src="feb.js"></script>
 <link rel="stylesheet" href="curve.css"><script defer src="curve-data.js"></script><script defer src="curve-engine.js"></script><script defer src="curve.js"></script>
+<link rel="stylesheet" href="interview.css"><script defer src="interview-data.js"></script><script defer src="interview.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -32,10 +33,42 @@
 <div class="ui-page-header size-md">
   <div class="ui-page-header-main"><div class="ui-page-header-title-row">
     <h1 class="ui-page-header-title">반도체 시장 전망</h1><span class="ui-badge variant-primary shape-pill size-md">3개월</span>
-  </div><div class="ui-page-header-details"><p class="ui-page-header-description">윌리엄스의 공개 차트에서 계산법을 추정했어요. <a class="feb-link" href="#williams">2월 인터뷰 검증 ↓</a> <a class="feb-link" href="#chipForecast">반도체 전망 바로 가기 ↓</a></p></div></div>
+  </div><div class="ui-page-header-details"><p class="ui-page-header-description"><a class="feb-link" href="#interview">2월 전망 검증 ↓</a>　<a class="feb-link" href="#curve">공개 차트 분석 ↓</a>　 <a class="feb-link" href="#chipForecast">반도체 전망 바로 가기 ↓</a></p></div></div>
   <div class="ui-page-header-actions"><span class="asof"><svg><use href="#calendar"/></svg><time datetime="2026-12-11">2026. 12. 11.</time> 종가 기준</span></div>
 </div>
 <div class="cycle-section" id="cycles">
+<section id="interview" class="paper feb" aria-labelledby="ivTitle">
+<div class="feb-head"><div><span class="feb-kicker">래리 윌리엄스 인터뷰　·　코스피</span><h2 id="ivTitle">왜 2월 중순까지 오른다고 봤을까?</h2></div><span class="ui-badge variant-warning size-md">2027년 2월 결과 대기</span></div>
+<p class="feb-text">윌리엄스는 반등 시점을 묻자 시장 주기를 근거로 들었어요. 칩노트가 다시 계산해 보니 <b>12월 초 반등은 주기선</b>에서, <b>2월 중순까지의 상승은 과거 겨울 흐름</b>에서 단서를 찾을 수 있었어요. 실제로 두 방법을 함께 썼는지는 확인되지 않았어요.</p>
+<div class="feb-grid">
+<div class="feb-left">
+<div class="feb-controls"><div id="ivTabs" class="ui-tab variant-switch size-md" role="group" aria-label="인터뷰 근거 선택"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0">겨울 흐름</button><button class="ui-tab-item" data-i="1">주기선</button><button class="ui-tab-item" data-i="2">31개 조합</button><button class="ui-tab-item" data-i="3">실제 결과</button></div></div>
+<div class="selector" id="ivChoice"><select id="ivPeriod" aria-label="계절성 비교 기간"><option value="20">과거 20년</option><option value="10">과거 10년</option><option value="5">과거 5년</option><option value="15">과거 15년</option><option value="30">과거 30년</option></select><select id="ivEquation" aria-label="주기식 선택" hidden><option>21·42·63일 평균</option><option>21·63일 가중</option></select><svg><use href="#arrow"/></svg></div>
+</div>
+<div id="ivFilters" hidden><div id="ivBits" role="group" aria-label="과거 유사 사례를 고르는 조건"><button data-v="1">주기</button><button data-v="2">유가</button><button data-v="4">공포</button><button data-v="8">수급</button><button data-v="16">계절성</button></div><p class="feb-meta">조건을 켜고 꺼 보세요. 마지막 한 개는 남겨 둬요.</p></div>
+<div id="ivLegend"></div>
+<div id="ivGraph" class="plot" role="img"></div>
+<div class="tracktime"><input type="range" id="ivPicker" min="0" max="75" value="71" aria-label="인터뷰 분석 날짜"><output id="ivPosition" for="ivPicker"></output></div>
+<p class="feb-meta" id="ivFoot"></p>
+</div>
+<aside class="feb-aside" aria-live="polite"><h3 id="ivVerdict"></h3><p id="ivExplain"></p><div id="ivNums"></div><p id="ivCaution" class="feb-meta"></p></aside></div>
+<div class="feb-close"><b>다섯 요소를 섞어 본 결과</b><span>31개 중 <b>1개</b>만 발언과 일치</span><span>검증 조건을 바꿔도 일치한 조합 <b>0개</b></span></div>
+<details id="ivDetails"><summary>윌리엄스가 말한 내용과 칩노트의 추정을 구분해 보기</summary>
+<div class="feb-evidence"><div><h3>어떤 근거로 날짜를 짚었을까?</h3>
+<p><b>주기</b>　인터뷰에서는 차트를 보며 주기를 언급했어요. 추정한 세 기간 평균선은 12월 2일에 꺾여 올라가지만 2월 중순은 12월 7일보다 낮아요.</p>
+<p><b>계절성</b>　윌리엄스가 공개 분석에 쓰는 방법이에요. 20년 겨울 흐름의 중앙값은 11월 30일이 낮고 2월 15일이 높아요. 시작일을 촬영 당일로 옮기면 12월 21일과 2월 19일로 바뀌어요. 이 날짜들은 같은 계산으로 잡은 연말 최저와 1월~3월 중순 최고예요.</p>
+<p><b>유가</b>　그가 든 사례는 유가 고점 뒤 코스피 고점이에요. 2월 15일을 6~10주 앞당기면 12월 7일~1월 4일이에요. 11월 2일 촬영 때는 그 유가를 알 수 없었어요.</p>
+<p><b>공포</b>　10월 30일 코스피로 계산한 윌리엄스 VIX Fix는 20.05로 직전 1,260거래일 중 상위 약 2%였어요. 급락이 컸다는 의미예요. 그가 말한 패닉 지표와 같은지는 몰라요.</p>
+<p><b>수급</b>　10월 30일 외국인은 코스피 현물을 약 1.6조 원 순매도했어요. 가격으로 추정한 매집·분산 지표도 약세였어요. 강한 매수 전환을 확인하기 어려웠어요.</p>
+</div><div><h3>한 조합만 맞았는데 왜 믿기 어려울까?</h3>
+<p>촬영 직전 10월 30일까지만 보고, 선택한 조건과 가까운 과거 8개 구간을 골랐어요. 매일의 누적 등락률 중앙값을 이은 선에서 12월 7일 전후 3거래일 안에 주요 저점이 있고 2월 15일이 12월 7일보다 높은지 봤어요. 2월 15일을 고점으로 가정하지 않았어요.</p>
+<p>주기·유가·계절성 조합은 12월 4일 저점과 소폭 상승을 그렸어요. 그런데 매일 가운데에 오는 사례가 달라져요. 같은 사례 안에서 처음과 끝을 비교하면 8번 중 6번 하락했어요. 6개, 10개, 12개로 바꾸면 저점 시기도 달라져요.</p>
+<p>2011년 12월 이후 75거래일씩 나눈 48개 구간에서는 같은 조합이 방향을 29번 맞혔어요. 무조건 상승은 26번이에요. 31개를 살펴본 뒤 고른 조합이라 이 차이를 매매 근거로 쓰기 어려워요.</p>
+<p>수급 비교는 실제 투자 주체별 매매 이력이 아닌 주가 기반의 윌리엄스 매집·분산 지표를 썼어요. 실제 투자자별 순매매는 별도 대조했어요. 칩노트가 만든 유사 사례 분석과 윌리엄스의 인터뷰는 구분해서 읽어 주세요.</p>
+</div></div>
+<div class="cy-links"><a href="https://www.youtube.com/watch?v=K0hJd_zg-mc&amp;t=310s" target="_blank" rel="noopener">인터뷰 5분 10초 ↗</a><a href="https://www.newsis.com/sokbo/new_view.htm?flag=alist_f&amp;id=NISX20261106_0003857962" target="_blank" rel="noopener">인터뷰 보도 ↗</a><a href="https://articles.stockcharts.com/article/members-articles-larry-williams-2024-05-35-years-of-crude-oil-forecast-885/" target="_blank" rel="noopener">윌리엄스의 분석 사례 ↗</a><a href="https://github.com/box3101/box3101.github.io/blob/master/chip-note/method/interview.md" target="_blank" rel="noopener">가설·근거·검산 ↗</a></div>
+</details>
+</section>
 <section id="curve" class="paper feb" aria-labelledby="curveTitle">
 <div class="feb-head"><div><span class="feb-kicker">윌리엄스 주기선　·　공개 차트 5장 비교</span><h2 id="curveTitle">예측선을 닮으면 주가도 맞힐까?</h2></div><span class="ui-badge variant-primary size-md">독립 추정</span></div>
 <p class="feb-text">아마존 차트에서 두 선은 거의 겹쳤어요. 같은 기간 실제 주가는 10.6% 내렸어요. <b>‘실제 주가’</b>를 눌러 차이를 확인해 보세요.</p>

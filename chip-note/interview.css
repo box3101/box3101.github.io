@@ -1,0 +1,32 @@
+#interview{scroll-margin-top:90px}
+#interview [hidden]{display:none!important}
+#ivLegend,#ivLegend span,#ivBits,#ivNums dl>div{display:flex;align-items:center;gap:6px}
+#ivLegend{gap:10px 16px;flex-wrap:wrap;margin:13px 0 2px;font-size:14px}
+#ivLegend i{width:15px;border-top:3px solid #3c69db}
+#ivLegend i.iv-second{border-top:3px dashed #bc6b30}
+#ivLegend i.iv-band{height:10px;width:11px;background:#ddf4ee;border:1px solid #72b9a8;border-radius:2px}
+#ivGraph{height:222px;margin:0;touch-action:pan-y}
+#ivGraph svg{pointer-events:none}
+#ivPicker{min-width:40px;flex:1}
+#ivPosition{font-size:14px;font-weight:650;white-space:nowrap}
+#ivFilters{margin:10px 0 0}
+#ivBits{gap:5px;flex-wrap:wrap;margin-bottom:6px}
+#ivBits button{padding:5px 13px;border:1px solid #cdd5df;border-radius:7px;font:inherit;font-size:14px;background:#fff;color:#4d6078}
+#ivBits button[aria-pressed=true]{background:#e9f0ff;color:#1b4bba;border-color:#94b6fc;font-weight:650}
+#ivNums dl{margin:13px 0;padding:11px 0;border-block:1px solid var(--ln)}
+#ivNums dl>div{justify-content:space-between;line-height:1.8}
+#ivNums dt{font-size:14px;color:var(--mut)}
+#ivNums dd{margin:0;font-weight:650}
+#ivDetails summary{font-size:15px;line-height:1.5;padding-top:16px;font-weight:650;cursor:pointer}
+#ivDetails p+p{margin-top:8px}
+#interview .feb-close span:last-child{margin-left:0}
+@media(max-width:540px){
+#ivTabs,#ivTabs .ui-tab-inner{width:100%}
+#interview .feb-controls #ivTabs .ui-tab-item{font-size:13px;flex:auto;padding:0 4px}
+#ivPeriod,#ivChoice{width:100%}
+#ivLegend,#ivPosition,#ivGraph text{font-size:12px}
+#ivGraph{height:183px}
+#ivBits button{padding:5px 8px;font-size:13px;flex:auto}
+#ivNums dd,#ivDetails summary{font-size:14px}
+#ivFilters p.feb-meta{font-size:12px}
+}

@@ -1,0 +1,46 @@
+{
+  "subject": "KOSPI, recorded Nov 2, 2026. An exploratory comparison against reported remarks, not vendor weights.",
+  "asOf": "2026-10-30",
+  "alternates": [
+    "2026-11-02",
+    "2026-11-05"
+  ],
+  "report": "2026-12-11",
+  "low": "2026-12-07",
+  "lowTolerance": 3,
+  "through": "2027-02-15",
+  "checkUntil": "2027-02-19",
+  "match": "Strongest two-sided interior low +/- 3 KRX sessions and value at Feb 15 greater than Dec 7. No Feb top required.",
+  "components": [
+    "cycle",
+    "oil",
+    "fear",
+    "flow",
+    "season"
+  ],
+  "individualWeights": "equal mean absolute distance divided by each factor's mean distance to its eligible historical anchors",
+  "cycle": "B 21/42/63 returns at day minus 132. Constant displacement extended for 9 sessions beyond 66. A as sensitivity.",
+  "oil": "WTI trailing 4-week change. Last Friday at least 7 calendar days before each anchor.",
+  "fear": "Williams VIX Fix 22-day close peak to intraday low, percent",
+  "flow": "20-session sum of public WAD increments / sum of true ranges, price proxy only",
+  "season": "Circular day of year, leap day aligned to Feb 28",
+  "seasonalYears": [
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "seasonalMethod": "prior trading close on or before each calendar anniversary, arithmetic mean and median",
+  "historyStart": "2007-01-12",
+  "testStart": "2011-12-11",
+  "horizon": 75,
+  "neighbours": 8,
+  "checkK": [
+    6,
+    10,
+    12
+  ],
+  "nonOverlap": 75,
+  "backtest": "Backward non-overlapping 75-session windows ending at or before Oct 30. Compare sessions 26 and 71. Call on +26 primary low within tolerance. Entire 75-day history must be known; 31 non-empty subsets, no selection by 2026 outcome."
+}
