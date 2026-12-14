@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f9">
+  <title>패닉과 매집 · 칩노트</title>
+  <link rel="icon" href="chip.svg">
+  <link rel="stylesheet" href="ispark-ui.css">
+  <link rel="stylesheet" href="panic.css">
+  <script defer src="panic-data.js"></script>
+  <script defer src="panic.js"></script>
+</head>
+<body class="study">
+<header><div class="frame row">
+  <a class="home" href="./#outlook"><img src="chip.svg" width="32" height="32" alt="">칩노트</a>
+  <a class="back" href="./#demand">← 수요·이익</a>
+  <a href="#how">계산 기준</a>
+</div></header>
+<main class="frame">
+  <div class="intro">
+    <div class="row"><span>윌리엄스 조건 검증</span><time datetime="2026-12-11">2026.12.11 종가 기준</time></div>
+    <h1>급락한 뒤, 누가 샀을까?</h1>
+    <p>13주 동안 10% 이상 떨어진 뒤 수급에 따라 반등과 추가 하락이 얼마나 달랐는지 살펴보세요.</p>
+  </div>
+  <nav id="assets" aria-label="시장과 종목"></nav>
+  <noscript>이 화면의 계산 결과를 보려면 자바스크립트를 켜 주세요.</noscript>
+  <section class="box" id="conditions" aria-label="현재 가격과 수급"></section>
+  <section id="compare" aria-labelledby="question">
+    <div class="row section-title"><h2 id="question">수급에 따라 달라진 63거래일</h2><span id="scope"></span></div>
+    <div class="columns">
+      <div class="box comparison">
+        <div class="controls">
+          <label>판단 시점<select id="when"></select></label>
+          <label>수급 기준<select id="who"></select></label>
+          <label id="period-label">급락 발생 연도<select id="period"></select></label>
+        </div>
+        <p id="rule"></p>
+        <div id="results" aria-live="polite"></div>
+        <div id="finding"></div>
+        <details id="robust"><summary>급락 폭과 대기 기간을 바꾸면?</summary><div id="grid"></div></details>
+      </div>
+      <article class="box" id="example" aria-labelledby="example-h">
+        <div class="row"><h3 id="example-h">한 건씩 살펴보기</h3><span id="case-no"></span></div>
+        <div class="row picker">
+          <button type="button" id="prev" aria-label="이전 사례">‹</button>
+          <select id="pick" aria-label="사례 날짜"></select>
+          <button type="button" id="next" aria-label="다음 사례">›</button>
+        </div>
+        <div id="case-detail" aria-live="polite"></div>
+      </article>
+    </div>
+    <details class="box" id="all"><summary>모든 사례와 수급 확인하기</summary><p>판단일을 누르면 위 그래프에 해당 사례가 표시돼요.</p><div id="records"></div></details>
+  </section>
+  <section aria-labelledby="macro-h" class="box macro">
+    <h2 id="macro-h">코스피와 함께 볼 세 변수</h2>
+    <p>각각 마지막 관측일과 4주 전을 비교했어요. 위 수급 분류에는 반영하지 않았어요.</p>
+    <div id="macro"></div>
+    <p>금은 환헤지한 금선물 ETF로 측정해 현물 금값과 다를 수 있어요. 유가와 코스피 사이의 시차는 별도로 검증해야 해요.</p>
+  </section>
+  <section id="how" class="box">
+    <h2>신호를 읽는 순서</h2>
+    <ol>
+      <li><strong>수요와 이익</strong>　<a href="./#demand">수요·이익</a>에서 주문과 실적 전망이 유지되는지 먼저 살펴보세요. 이 분석은 기업의 질을 평가하지 않아요.</li>
+      <li><strong>첫 급락</strong>　주 마지막 종가가 13주 전보다 10% 이상 낮고 직전 13주에는 이런 하락이 없었던 주예요. 방송 차트에 근접한 대용 지표를 사용했어요. 윌리엄스의 원식은 확인하지 못했어요.</li>
+      <li><strong>수급 확인</strong>　국내는 판단일 전 거래일까지의 순매수 수량을 봐요. 코스피는 삼성전자와 SK하이닉스 모두 같은 조건을 충족해야 해요. 미국은 해당 지수선물에서 자산운용사의 매수 계약 수와 순포지션이 4주간 함께 늘었는지 봐요. 기준 주 금요일보다 10일 이상 앞선 자료만 쓰고 공표가 지연된 기간은 제외했어요.</li>
+      <li><strong>가격 전환</strong>　이번 주 종가가 직전 두 주의 종가를 모두 넘었는지 별도로 표시해요. 매집 주체의 의도나 추세 지속 여부는 확인할 수 없어요.</li>
+      <li><strong>이후 경로</strong>　판단일 종가에서 63거래일 뒤까지 배당·비용을 제외한 가격 변화를 봐요. 추가 하락은 판단일을 포함한 최저 종가 기준이에요. 7일 내 저점은 그 최저점까지 달력으로 7일 이내였다는 뜻이에요. 실제 체결 성과와는 달라요.</li>
+    </ol>
+    <p>가격과 수급은 고정된 과거 자료예요. 여러 조건을 살피다 발견한 결과에는 우연이 섞일 수 있어요.</p>
+    <div class="sources">
+      <a href="https://github.com/box3101/box3101.github.io/blob/master/chip-note/method/panic.md">검증 기록과 출처 ↗</a>
+      <a href="https://github.com/box3101/box3101.github.io/blob/master/chip-note/method/panic.py">계산 코드 ↗</a>
+      <a href="./#oil">유가 비교로 이동 →</a>
+    </div>
+  </section>
+</main>
+<footer class="frame row"><span>칩노트　·　2026.12.14 분석</span><a href="./#demand">수요·이익으로 돌아가기</a></footer>
+</body></html>
